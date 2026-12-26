@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng Thông Tin & Tài Liệu Chi Bộ - Trường THCS Mai Thị Hồng Hạnh</title>
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 88'%3E%3Cpath d='M60,8 C72,6 82,11 94,18 C105,23 121,21 137,28 L137,79 C121,72 105,74 94,69 C82,62 72,58 60,60 Z' fill='%23da251d'/%3E%3Cpath d='M7,9 C21,7 31,13 43,20 C54,25 70,23 84,28 L84,80 C70,75 54,77 43,72 C31,65 21,61 7,63 Z' fill='%23ed1c24'/%3E%3Cpath transform='translate(2.5,2)' d='M54,37 L49,31.8 L41,29 L41.5,31 L45.5,33.2 L48.2,36.2 L50,40 L50,45 L48.8,45.8 L40,38 L42.2,35 L40.5,32.8 L35,33.5 L28.8,40.8 L33.8,44 L36.2,42 L45.2,49.8 L43,51 L36.2,50.5 L30,47 L23.2,52.8 L26,55.8 L31.2,52.2 L38.2,55.5 L47,56 L51.2,54.8 L55.2,56.2 L57.2,53.2 L54.2,50 L56,43 Z' fill='%23ffd900'/%3E%3Cpath d='M97.1,30 L100.7,39.9 L112.1,40 L103,46.2 L106.4,56.2 L97.1,50.2 L87.8,56.2 L91.2,46.2 L82.1,40 L93.5,39.9 Z' fill='%23ffd900'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Merriweather:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --party-red: #9b0f1a;
+      --party-dark: #6b0811;
+      --party-gold: #f5c542;
+      --cream-bg: #faf7f2;
+    }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background-color: var(--cream-bg);
+      color: #1f2937;
+    }
+    .font-serif-vn {
+      font-family: 'Merriweather', Georgia, serif;
+    }
+    .party-header-bg {
+      background:
+        radial-gradient(circle at 18% 45%, rgba(245, 197, 66, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(239, 68, 68, 0.28) 0%, transparent 48%),
+        linear-gradient(125deg, #65070f 0%, #9b0f1a 52%, #7a0b15 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .bronze-drum-overlay {
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      pointer-events: none;
+      background-image:
+        repeating-radial-gradient(circle at 50% 130%, transparent 0, transparent 22px, #f5c542 23px, transparent 25px),
+        repeating-radial-gradient(circle at 50% 130%, transparent 0, transparent 60px, #f5c542 61px, transparent 63px);
+    }
+    .flag-shadow {
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.42));
+    }
+    .gold-divider {
+      height: 3px;
+      background: linear-gradient(90deg, #b45309 0%, #facc15 30%, #fef08a 50%, #facc15 70%, #b45309 100%);
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 7px; height: 7px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f3efe8; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #d6c8b4; border-radius: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #9b0f1a; }
+
+    @media print {
+      body { background: #ffffff !important; }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .qr-print-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 14px !important;
+      }
+      .qr-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1.5px solid #9b0f1a !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP SLOGAN BAR -->
+  <div class="no-print bg-[#4e050b] text-amber-200 text-[11px] sm:text-xs font-semibold border-b border-amber-500/30">
+    <div class="max-w-7xl mx-auto px-4 py-1.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-amber-300">★</span>
+        <span>ĐẢNG CỘNG SẢN VIỆT NAM QUANG VINH MUÔN NĂM!</span>
+      </div>
+      <div id="liveClock" class="text-amber-100/90 font-medium tabular-nums"></div>
+    </div>
+  </div>
+
+  <!-- MAIN PARTY HEADER -->
+  <header class="no-print party-header-bg text-white shadow-xl">
+    <div class="bronze-drum-overlay"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5 relative z-10">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-center gap-3.5 sm:gap-4">
+          <!-- BIỂU TƯỢNG CỜ ĐẢNG & CỜ TỔ QUỐC TUNG BAY -->
+          <div class="shrink-0 flag-shadow bg-white/10 border border-amber-300/35 rounded-2xl p-1.5 sm:p-2 backdrop-blur-sm">
+            <div id="headerFlagSlot" class="w-16 h-10 sm:w-20 sm:h-12 flex items-center justify-center"></div>
+          </div>
+
+          <div class="min-w-0">
+            <div class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-amber-300">
+              Đảng bộ xã Giồng Riềng • Tỉnh An Giang
+            </div>
+            <h1 class="font-serif-vn text-base sm:text-xl md:text-2xl font-black tracking-tight text-white leading-snug mt-0.5">
+              CHI BỘ TRƯỜNG THCS MAI THỊ HỒNG HẠNH
+            </h1>
+            <p class="text-[11px] sm:text-xs text-amber-100/90 mt-0.5">
+              Cổng thông tin, tra cứu & tải tài liệu sinh hoạt Chi bộ hàng tháng
+            </p>
+          </div>
+        </div>
+
+        <!-- STATUS & ADMIN CONTROLS -->
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <div id="driveSyncBadge" onclick="switchTab('settings')" class="cursor-pointer px-3 py-1.5 rounded-xl bg-black/25 hover:bg-black/35 border border-amber-300/30 text-[11px] font-semibold flex items-center gap-1.5 transition" title="Bấm để cấu hình kết nối Google Drive">
+            <span id="driveSyncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="driveSyncText">Lưu tạm trên máy (Chưa nối Drive)</span>
+          </div>
+
+          <button id="btnAdminUploadTop" onclick="openDocModal()" class="hidden px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#65070f] text-xs font-extrabold shadow-md transition flex items-center gap-1.5">
+            <span>📤</span> Đính kèm lên Drive
+          </button>
+
+          <button id="btnAdminAuth" onclick="onAdminAuthClick()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-amber-200/40 text-white text-xs font-bold transition flex items-center gap-1.5">
+            <span>🔐</span> Quản trị Chi bộ
+          </button>
+        </div>
+      </div>
+
+      <!-- NAVIGATION BAR -->
+      <nav class="mt-4 pt-3 border-t border-white/15 flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1">
+        <button data-tab="docs" onclick="switchTab('docs')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-[#5e070e] shadow transition">
+          📚 Kho tài liệu Chi bộ
+        </button>
+        <button data-tab="qr" onclick="switchTab('qr')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-amber-50 hover:bg-white/15 transition">
+          📱 Bảng Mã QR sinh hoạt
+        </button>
+        <button data-tab="drive" onclick="switchTab('drive')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-amber-50 hover:bg-white/15 transition">
+          ☁️ Kho Google Drive
+        </button>
+        <button data-tab="settings" onclick="switchTab('settings')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-amber-50 hover:bg-white/15 transition">
+          ⚙️ Kết nối Drive & Cài đặt
+        </button>
+      </nav>
+    </div>
+    <div class="gold-divider"></div>
+  </header>
+
+  <!-- MAIN BODY -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+
+    <!-- ==================== TAB 1: KHO TÀI LIỆU CHI BỘ ==================== -->
+    <section id="tab_docs" class="space-y-5">
+      <!-- KPI / CATEGORY QUICK CARDS (TẤT CẢ + 8 CHUYÊN MỤC) -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2.5">
+        <button onclick="jumpToCategory('all')" id="catCard_all" class="cat-card text-left p-3 rounded-2xl border-2 border-[#9b0f1a] bg-[#9b0f1a] text-white shadow-sm transition">
+          <div class="text-lg">🗂️</div>
+          <div class="text-[11px] font-bold leading-tight mt-1">Tất cả văn bản</div>
+          <div id="catCount_all" class="text-xs font-extrabold text-amber-300 mt-1">0</div>
+        </button>
+        <button onclick="jumpToCategory('cap_tren')" id="catCard_cap_tren" class="cat-card text-left p-3 rounded-2xl border border-amber-200/80 bg-white hover:border-[#9b0f1a] shadow-sm transition"></button>
+        <button onclick="jumpToCategory('tuyen_truyen')" id="catCard_tuyen_truyen" class="cat-card text-left p-3 rounded-2xl border border-amber-200/80 bg-white hover:border-[#9b0f1a] shadow-sm transition"></button>
+        <button onclick="jumpToCategory('chuong_trinh_hop')" id="catCard_chuong_trinh_hop" class="cat-card text-left p-3 rounded-2xl border border-amber-200/80 bg-white hover:border-[#9b0f1a] shadow-sm transition"></button>
+        <button onclick="jumpToCategory('ke_hoach')" id="catCard_ke_hoach" class="cat-card text-left p-3 rounded-2xl border border-amber-200/80 bg-white hover:border-[#9b0f1a] shadow-sm transition"></button>
+        <button onclick="jumpToCategory('bao_cao')" id="catCard_bao_cao" class="cat-card text-left p-3 rounded-2xl border border-amber-200/80 bg-white hover:border-[#9b0f1a] shadow-sm transition"></button>
+        <button onclick="jumpToCategory('kiem_tra_giam_sat')" id="catCard_kiem_tra_giam_sat" class="cat-card text-left p-3 rounded-2xl border border-amber-200/80 bg-white hover:border-[#9b0f1a] shadow-sm transition"></button>
+        <button onclick="jumpToCategory('cong_khai')" id="catCard_cong_khai" class="cat-card text-left p-3 rounded-2xl border border-amber-200/80 bg-white hover:border-[#9b0f1a] shadow-sm transition"></button>
+        <button onclick="jumpToCategory('chuyen_de')" id="catCard_chuyen_de" class="cat-card text-left p-3 rounded-2xl border border-amber-200/80 bg-white hover:border-[#9b0f1a] shadow-sm transition"></button>
+      </div>
+
+      <!-- ADMIN BANNER (WHEN LOGGED IN) -->
+      <div id="adminToolbar" class="hidden rounded-2xl bg-gradient-to-r from-amber-50 to-red-50 border border-amber-300 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-extrabold text-[#7a0b15] flex items-center gap-1.5">
+            <span>🛡️ CHẾ ĐỘ QUẢN TRỊ CHI BỘ ĐANG BẬT</span>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-0.5">
+            Bạn có thể đính kèm trực tiếp tệp PDF, Word, Excel, PowerPoint, ảnh để lưu thẳng vào thư mục chuyên mục trên <b>Google Drive</b> (nếu đã nối Apps Script) hoặc lưu tạm trên trình duyệt.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openDocModal()" class="px-4 py-2 rounded-xl bg-[#9b0f1a] hover:bg-[#7a0b15] text-white text-xs font-extrabold shadow transition">
+            ➕ Thêm & Đính kèm tệp lên Drive
+          </button>
+          <button onclick="syncFromCloud(true)" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-bold transition">
+            🔄 Đồng bộ từ Drive
+          </button>
+        </div>
+      </div>
+
+      <!-- SEARCH & FILTER BAR -->
+      <div class="bg-white rounded-2xl border border-amber-200/70 shadow-sm p-4 space-y-3">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-5">
+            <input id="searchInput" type="text" oninput="onSearchInput()" placeholder="🔍 Tìm theo tiêu đề, số hiệu, cơ quan ban hành, tóm tắt..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm focus:outline-none focus:border-[#9b0f1a] focus:ring-2 focus:ring-red-100" />
+          </div>
+          <div class="md:col-span-3">
+            <select id="categoryFilter" onchange="onFilterChange()" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm font-semibold bg-white focus:outline-none focus:border-[#9b0f1a]"></select>
+          </div>
+          <div class="md:col-span-2">
+            <select id="monthFilter" onchange="onFilterChange()" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm font-semibold bg-white focus:outline-none focus:border-[#9b0f1a]">
+              <option value="">Tất cả kỳ/tháng</option>
+            </select>
+          </div>
+          <div class="md:col-span-2 flex items-center gap-1.5">
+            <button id="btnViewTable" onclick="toggleViewMode('table')" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-[#9b0f1a] text-white transition" title="Xem dạng bảng hành chính">☰ Bảng</button>
+            <button id="btnViewCard" onclick="toggleViewMode('card')" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition" title="Xem dạng thẻ">▦ Thẻ</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100 text-xs">
+          <div class="flex flex-wrap items-center gap-3">
+            <span id="resultCountText" class="font-bold text-stone-700">Đang hiển thị 0 văn bản</span>
+            <label class="inline-flex items-center gap-1.5 text-stone-600 cursor-pointer">
+              <input id="hideSamplesCheckbox" type="checkbox" onchange="toggleHideSamples(this.checked)" class="rounded border-stone-300 text-[#9b0f1a] focus:ring-[#9b0f1a]" />
+              <span>Ẩn văn bản mẫu minh họa</span>
+            </label>
+          </div>
+          <button onclick="resetFilters()" class="text-[#9b0f1a] hover:underline font-semibold">Xóa bộ lọc</button>
+        </div>
+      </div>
+
+      <!-- DOCUMENTS LIST CONTAINER -->
+      <div id="docsContainer"></div>
+    </section>
+
+    <!-- ==================== TAB 2: BẢNG MÃ QR SINH HOẠT ==================== -->
+    <section id="tab_qr" class="hidden space-y-5">
+      <div class="no-print bg-white rounded-2xl border border-amber-200/80 shadow-sm p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif-vn text-base sm:text-lg font-black text-[#7a0b15]">
+            BẢNG MÃ QR SINH HOẠT CHI BỘ
+          </h2>
+          <p class="text-xs text-stone-600 mt-0.5">
+            Đảng viên dùng camera điện thoại hoặc Zalo quét mã để mở nhanh kho văn bản hoặc từng chuyên mục sinh hoạt hàng tháng.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openCustomQrModal()" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition">
+            ➕ Tạo mã QR tùy chỉnh
+          </button>
+          <button onclick="openTvMode()" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-white text-xs font-bold transition">
+            📺 Trình chiếu TV
+          </button>
+          <button onclick="printQrBoard()" class="px-3 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold transition">
+            🖨️ In A4 / A3
+          </button>
+          <button onclick="exportQrPosterPng()" class="px-3.5 py-2 rounded-xl bg-[#9b0f1a] hover:bg-[#7a0b15] text-white text-xs font-extrabold transition">
+            🖼️ Tải Poster PNG 2x
+          </button>
+        </div>
+      </div>
+
+      <!-- PRINT HEADER (ONLY ON PRINT) -->
+      <div class="print-only hidden text-center pb-4 border-b-2 border-[#9b0f1a] mb-4">
+        <div id="printFlagSlot" class="flex justify-center mb-2"></div>
+        <div class="text-xs font-bold uppercase text-[#9b0f1a]">Đảng bộ xã Giồng Riềng • Tỉnh An Giang</div>
+        <h2 class="font-serif-vn text-xl font-black text-[#65070f] mt-1">BẢNG MÃ QR TRA CỨU TÀI LIỆU CHI BỘ TRƯỜNG THCS MAI THỊ HỒNG HẠNH</h2>
+        <div class="text-xs text-stone-600 mt-1">Quét mã bằng Zalo hoặc Camera điện thoại để xem và tải tài liệu lưu trên Google Drive</div>
+      </div>
+
+      <!-- MASTER PORTAL QR CARD -->
+      <div id="masterQrCard" class="qr-card bg-gradient-to-br from-white via-amber-50/40 to-red-50/30 rounded-2xl border-2 border-[#9b0f1a]/30 shadow-sm p-5 flex flex-col md:flex-row items-center gap-6">
+        <div class="shrink-0 bg-white p-3 rounded-2xl border-2 border-[#9b0f1a] shadow-sm">
+          <div id="qrCanvas_portal"></div>
+        </div>
+        <div class="text-center md:text-left space-y-2 flex-1">
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#9b0f1a] text-amber-200 text-[11px] font-bold uppercase">
+            Mã QR chính • Cổng thông tin Chi bộ
+          </span>
+          <h3 class="font-serif-vn text-lg font-black text-[#65070f]">
+            Quét để truy cập toàn bộ Kho Tài Liệu Sinh Hoạt Chi Bộ
+          </h3>
+          <p id="portalUrlDisplay" class="text-xs font-mono text-stone-600 break-all bg-white border border-stone-200 px-3 py-1.5 rounded-lg inline-block"></p>
+          <div class="no-print flex flex-wrap justify-center md:justify-start gap-2 pt-1">
+            <button onclick="copyText(getPortalBaseUrl())" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-bold text-stone-800">📋 Sao chép đường dẫn</button>
+            <button onclick="downloadSingleQr('portal', 'QR_Cong_Thong_Tin_Chi_Bo_MTHH.png')" class="px-3 py-1.5 rounded-lg bg-[#9b0f1a] hover:bg-[#7a0b15] text-xs font-bold text-white">⬇️ Tải ảnh QR</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATEGORY QR GRID -->
+      <div>
+        <h3 class="font-bold text-sm text-[#7a0b15] mb-3 flex items-center gap-2">
+          <span>📂 Mã QR truy cập nhanh từng chuyên mục</span>
+        </h3>
+        <div id="categoryQrGrid" class="qr-print-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- RECENT ATTACHED DOCUMENTS QR -->
+      <div class="no-print">
+        <h3 class="font-bold text-sm text-[#7a0b15] mb-3 flex items-center gap-2">
+          <span>📎 Mã QR trực tiếp cho văn bản đã đính kèm tệp Google Drive</span>
+        </h3>
+        <div id="docQrGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: KHO GOOGLE DRIVE ==================== -->
+    <section id="tab_drive" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-serif-vn text-base sm:text-lg font-black text-[#7a0b15] flex items-center gap-2">
+              <span>☁️ KHO LƯU TRỮ GOOGLE DRIVE CỦA CHI BỘ</span>
+            </h2>
+            <p class="text-xs text-stone-600 mt-1">
+              Mọi văn bản khi bạn đính kèm ở chế độ Quản trị sẽ tự động được phân vào 8 thư mục con trong thư mục gốc <code class="bg-stone-100 px-1.5 py-0.5 rounded font-semibold">CHI_BO_THCS_MAI_THI_HONG_HANH</code>.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openDocModal()" class="px-4 py-2 rounded-xl bg-[#9b0f1a] hover:bg-[#7a0b15] text-white text-xs font-extrabold shadow transition">
+              📤 Đính kèm tệp mới lên Drive
+            </button>
+            <a id="openRootDriveLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">
+              📂 Mở thư mục gốc trên Drive
+            </a>
+            <a id="openSheetLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold transition">
+              📊 Mở bảng tính danh mục
+            </a>
+          </div>
+        </div>
+
+        <div id="driveFolderStats" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2"></div>
+
+        <div id="driveFilesTableWrap" class="pt-3 border-t border-stone-100"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: KẾT NỐI DRIVE & CÀI ĐẶT ==================== -->
+    <section id="tab_settings" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- LEFT: GAS + GOOGLE DRIVE SETUP -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-amber-200/80 shadow-sm p-5 space-y-4">
+          <div class="flex items-start justify-between gap-2 pb-3 border-b border-stone-100">
+            <div>
+              <h2 class="font-serif-vn text-base font-black text-[#7a0b15]">
+                ☁️ Kết nối Google Drive & Google Sheets (Apps Script)
+              </h2>
+              <p class="text-xs text-stone-600 mt-0.5">
+                Dán URL Web App kết thúc bằng <code class="text-rose-700 font-bold">/exec</code> của dự án Chi bộ để bật lưu trữ tệp trực tiếp lên Google Drive và đồng bộ cho toàn bộ Đảng viên.
+              </p>
+            </div>
+            <button onclick="openCodeGsModal()" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-[#7a0b15] text-xs font-extrabold border border-amber-300">
+              📋 Xem mã Code.gs
+            </button>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-xs font-bold text-stone-700">URL Google Apps Script Web App (/exec)</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono focus:outline-none focus:border-[#9b0f1a]" />
+              <button onclick="saveGasUrl()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold transition shrink-0">
+                💾 Lưu địa chỉ
+              </button>
+              <button onclick="testGasConnection()" class="px-3.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-white text-xs font-bold transition shrink-0">
+                🔌 Kiểm tra
+              </button>
+            </div>
+            <div id="gasConnectStatus" class="text-[11px] text-stone-500">
+              Khi chưa kết nối <code>/exec</code>, tệp tải lên sẽ lưu tạm trên trình duyệt (<code>IndexedDB</code>) của máy này.
+            </div>
+          </div>
+
+          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5 text-xs text-stone-700 space-y-1.5">
+            <div class="font-extrabold text-[#7a0b15]">Hướng dẫn thiết lập nhanh (một lần duy nhất):</div>
+            <ol class="list-decimal list-inside space-y-1">
+              <li>Bấm <b>📋 Xem mã Code.gs</b> ở góc phải, sao chép toàn bộ mã.</li>
+              <li>Mở <a href="https://script.google.com" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-semibold">script.google.com</a> bằng Gmail lưu trữ của Chi bộ, tạo <b>Dự án mới</b> và dán mã vào <code>Code.gs</code>, nhấn <b>Ctrl + S</b>.</li>
+              <li>Bấm <b>Triển khai → Tùy chọn triển khai mới → Ứng dụng web</b>. Chọn <b>Thực thi dưới dạng: Tôi</b> và <b>Người có quyền truy cập: Bất kỳ ai (Anyone)</b>.</li>
+              <li>Cấp quyền truy cập Google Drive & Google Sheets, sao chép link <b>/exec</b> dán vào ô phía trên và bấm <b>💾 Lưu địa chỉ</b>.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- RIGHT: ADMIN SECURITY & BACKUP -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-5 space-y-3">
+            <h3 class="font-serif-vn text-sm font-black text-[#7a0b15]">🔐 Bảo mật Quản trị Chi bộ</h3>
+            <p class="text-[11px] text-stone-600 leading-relaxed">
+              Mật khẩu mặc định là <code>chibo2026</code> (khi nối Apps Script, mật khẩu được kiểm tra lại trực tiếp trên máy chủ khi đăng nhập và trước khi ghi/xóa tệp trên Drive).
+            </p>
+            <div class="space-y-2 pt-1">
+              <input id="newAdminPassInput" type="password" placeholder="Nhập mật khẩu quản trị mới (tối thiểu 4 ký tự)" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs" />
+              <button onclick="changeAdminPassword()" class="w-full py-2 rounded-xl bg-[#9b0f1a] hover:bg-[#7a0b15] text-white text-xs font-bold transition">
+                Đổi mật khẩu quản trị
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-5 space-y-3">
+            <h3 class="font-serif-vn text-sm font-black text-[#7a0b15]">💾 Sao lưu & Khôi phục danh mục</h3>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="exportBackupJson()" class="flex-1 px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-white text-xs font-bold">
+                📤 Xuất sao lưu (.json)
+              </button>
+              <label class="flex-1 text-center px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 border border-stone-300 text-stone-800 text-xs font-bold cursor-pointer">
+                📥 Nhập sao lưu
+                <input type="file" accept=".json" class="hidden" onchange="importBackupJson(event)" />
+              </label>
+            </div>
+            <button onclick="clearLocalCache()" class="w-full py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-semibold">
+              🗑️ Xóa dữ liệu bộ nhớ tạm trên trình duyệt
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="no-print mt-10 bg-[#4e050b] text-amber-100/90 border-t-4 border-amber-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-3">
+        <div id="footerFlagSlot" class="w-12 h-8 shrink-0"></div>
+        <div>
+          <div class="font-bold text-amber-200 uppercase">Chi bộ Trường THCS Mai Thị Hồng Hạnh</div>
+          <div class="text-[11px] text-amber-100/75">Đảng bộ xã Giồng Riềng, tỉnh An Giang • Phục vụ sinh hoạt Chi bộ hàng tháng</div>
+        </div>
+      </div>
+      <div class="text-[11px] text-amber-100/70 text-center sm:text-right">
+        Lưu trữ & chia sẻ văn bản trực tuyến qua Google Drive • Hỗ trợ quét mã QR trên điện thoại
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: ĐĂNG NHẬP QUẢN TRỊ ==================== -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full overflow-hidden">
+      <div class="party-header-bg p-4 text-white text-center relative">
+        <div id="loginFlagSlot" class="w-16 h-10 mx-auto mb-2 flag-shadow relative z-10"></div>
+        <h3 class="font-serif-vn text-base font-black relative z-10">Đăng nhập Quản trị Chi bộ</h3>
+        <p class="text-[11px] text-amber-200 relative z-10">Để đính kèm, cập nhật & quản lý tệp trên Google Drive</p>
+      </div>
+      <form onsubmit="handleAdminLogin(event)" class="p-5 space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Mật khẩu quản trị</label>
+          <input id="adminLoginPass" type="password" required placeholder="Mặc định: chibo2026" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-[#9b0f1a]" />
+        </div>
+        <div id="loginErrorMsg" class="hidden text-xs text-rose-700 font-semibold"></div>
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="closeModal('loginModal')" class="flex-1 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold">Hủy</button>
+          <button id="btnLoginSubmit" type="submit" class="flex-1 py-2.5 rounded-xl bg-[#9b0f1a] hover:bg-[#7a0b15] text-white text-xs font-extrabold">Đăng nhập</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: THÊM / SỬA & ĐÍNH KÈM FILE LÊN GOOGLE DRIVE ==================== -->
+  <div id="docModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="bg-[#7a0b15] text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 id="docModalTitle" class="font-serif-vn text-sm sm:text-base font-black">➕ Thêm văn bản & Đính kèm tệp lên Google Drive</h3>
+        <button onclick="closeModal('docModal')" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 font-bold">✕</button>
+      </div>
+      <form id="docForm" onsubmit="saveDocument(event)" class="p-5 overflow-y-auto custom-scrollbar space-y-4 flex-1">
+        <input type="hidden" id="docIdField" />
+        <input type="hidden" id="docOldDriveIdField" />
+
+        <!-- DRAG & DROP FILE UPLOAD ZONE -->
+        <div id="dropZone" class="border-2 border-dashed border-[#9b0f1a]/40 hover:border-[#9b0f1a] bg-amber-50/40 rounded-2xl p-4 text-center transition">
+          <div class="text-2xl">📤</div>
+          <div class="text-xs font-extrabold text-[#7a0b15] mt-1">
+            Đính kèm tệp văn bản (Tự động lưu vào Google Drive)
+          </div>
+          <p class="text-[11px] text-stone-600 mt-0.5">
+            Hỗ trợ PDF, Word (.doc/.docx), Excel (.xls/.xlsx), PowerPoint (.ppt/.pptx), ảnh (.jpg/.png), .zip. Khuyến nghị ≤ 15 MB để tải lên ổn định.
+          </p>
+          <div class="mt-2.5 flex justify-center">
+            <label class="px-4 py-2 rounded-xl bg-[#9b0f1a] hover:bg-[#7a0b15] text-white text-xs font-bold cursor-pointer shadow-sm transition">
+              📎 Chọn tệp từ máy tính / điện thoại
+              <input id="docFileInput" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.zip,.rar,.txt" class="hidden" onchange="handleDocFileSelect(event)" />
+            </label>
+          </div>
+          <div id="selectedFileInfo" class="hidden mt-3 p-2.5 rounded-xl bg-white border border-emerald-300 text-xs flex items-center justify-between gap-2 text-left">
+            <div class="min-w-0">
+              <div id="selectedFileName" class="font-bold text-emerald-800 truncate"></div>
+              <div id="selectedFileMeta" class="text-[11px] text-stone-500"></div>
+            </div>
+            <button type="button" onclick="removePendingFile()" class="px-2 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] shrink-0">Bỏ tệp</button>
+          </div>
+          <div id="existingFileHint" class="hidden mt-2 text-[11px] text-blue-800 font-semibold"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-stone-700 mb-1">Tiêu đề văn bản *</label>
+            <input id="docTitleField" type="text" required placeholder="Ví dụ: Chương trình sinh hoạt Chi bộ tháng 01/2027" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs focus:outline-none focus:border-[#9b0f1a]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Chuyên mục (Thư mục Drive) *</label>
+            <select id="docCategoryField" required class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-semibold bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Số hiệu / Ký hiệu</label>
+            <input id="docCodeField" type="text" placeholder="Ví dụ: .../KH-CB" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Ngày ban hành</label>
+            <input id="docDateField" type="date" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Kỳ / Tháng sinh hoạt (MM/YYYY)</label>
+            <input id="docMonthField" type="text" placeholder="Ví dụ: 12/2026" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Cơ quan ban hành</label>
+            <input id="docIssuerField" type="text" placeholder="Ví dụ: Chi bộ Trường THCS Mai Thị Hồng Hạnh" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Người đăng</label>
+            <input id="docAuthorField" type="text" placeholder="Ví dụ: Chi ủy" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-stone-700 mb-1">Hoặc dán trực tiếp link Google Drive có sẵn (nếu tệp &gt; 20 MB)</label>
+            <input id="docManualDriveUrlField" type="url" placeholder="https://drive.google.com/file/d/.../view" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-stone-700 mb-1">Tóm tắt nội dung chính</label>
+            <textarea id="docSummaryField" rows="2" placeholder="Ghi chú ngắn giúp Đảng viên nắm nhanh nội dung trước khi tải..." class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs"></textarea>
+          </div>
+          <div class="sm:col-span-2 flex flex-wrap items-center gap-4">
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-stone-700 cursor-pointer">
+              <input id="docPinField" type="checkbox" class="rounded border-stone-300 text-[#9b0f1a]" />
+              <span>📌 Ghim nổi bật lên đầu danh sách</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="uploadProgressMsg" class="hidden p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs font-bold text-blue-900"></div>
+
+        <div class="pt-3 border-t border-stone-200 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeModal('docModal')" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold">Hủy</button>
+          <button id="btnSaveDocSubmit" type="submit" class="px-5 py-2 rounded-xl bg-[#9b0f1a] hover:bg-[#7a0b15] text-white text-xs font-extrabold shadow transition">
+            💾 Lưu & Tải tệp lên Google Drive
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: XEM TRƯỚC VĂN BẢN ==================== -->
+  <div id="previewModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-5xl w-full h-[90vh] flex flex-col overflow-hidden">
+      <div class="bg-[#7a0b15] text-white px-5 py-3 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h3 id="previewTitle" class="font-bold text-sm truncate">Xem trước văn bản</h3>
+          <p id="previewSubtitle" class="text-[11px] text-amber-200 truncate"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="previewOpenNewTab" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">↗ Mở tab mới</a>
+          <button id="previewDownloadBtn" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#65070f] text-xs font-extrabold">⬇️ Tải về</button>
+          <button onclick="closeModal('previewModal')" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 font-bold">✕</button>
+        </div>
+      </div>
+      <div id="previewBody" class="flex-1 bg-stone-100 overflow-auto p-3 flex items-center justify-center"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: TẠO MÃ QR TÙY CHỈNH ==================== -->
+  <div id="customQrModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden">
+      <div class="bg-[#7a0b15] text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="font-bold text-sm">📱 Tạo nhanh mã QR sinh hoạt Chi bộ</h3>
+        <button onclick="closeModal('customQrModal')" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 font-bold">✕</button>
+      </div>
+      <div class="p-5 space-y-3">
+        <input id="customQrTitle" type="text" value="Điểm danh sinh hoạt Chi bộ" placeholder="Tiêu đề (ví dụ: Điểm danh, Biểu quyết)" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold" />
+        <input id="customQrUrl" type="url" placeholder="Dán đường link Google Form / Drive / tài liệu..." class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono" />
+        <button onclick="renderCustomQr()" class="w-full py-2 rounded-xl bg-[#9b0f1a] hover:bg-[#7a0b15] text-white text-xs font-bold">Tạo mã QR ngay</button>
+        <div id="customQrResult" class="hidden flex-col items-center p-4 bg-amber-50 rounded-xl border border-amber-200 space-y-2">
+          <div id="customQrCanvasWrap" class="bg-white p-2 rounded-xl border border-[#9b0f1a]"></div>
+          <div id="customQrLabel" class="text-xs font-bold text-[#7a0b15] text-center"></div>
+          <button onclick="downloadSingleQr('custom', 'QR_Sinh_Hoat_Chi_Bo.png')" class="px-3 py-1.5 rounded-lg bg-stone-800 text-white text-xs font-bold">⬇️ Tải ảnh QR</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: MÃ NGUỒN CODE.GS ==================== -->
+  <div id="codeGsModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="bg-stone-900 text-white px-5 py-3.5 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-sm">Mã nguồn Google Apps Script (Code.gs)</h3>
+          <p class="text-[11px] text-stone-300">Lưu tệp trực tiếp vào thư mục Google Drive & đồng bộ Google Sheets</p>
+        </div>
+        <button onclick="closeModal('codeGsModal')" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 font-bold">✕</button>
+      </div>
+      <div class="p-4 bg-stone-950 text-amber-200 text-xs overflow-y-auto custom-scrollbar flex-1 leading-relaxed">
+        Sao chép đoạn mã <code>Code.gs</code> đã sửa lỗi để dán vào dự án <b>script.google.com</b> của Chi bộ (đảm bảo bật quyền <b>Thực thi dưới dạng: Tôi</b> và <b>Người có quyền truy cập: Bất kỳ ai</b>).
+        <div class="mt-3 p-3 rounded-xl bg-white/10 text-emerald-300 font-mono text-[11px]">
+          Thư mục gốc tự tạo: CHI_BO_THCS_MAI_THI_HONG_HANH (8 thư mục con: 01 → 08_chuyen_de)<br/>
+          Bảng tính danh mục: CSDL_Chi_Bo_THCS_Mai_Thi_Hong_Hanh<br/>
+          Mật khẩu quản trị mặc định máy chủ: chibo2026
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-white border-t border-stone-200 flex justify-end gap-2">
+        <a href="https://script.google.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#9b0f1a] hover:bg-[#7a0b15] text-white text-xs font-bold">↗ Mở script.google.com</a>
+        <button onclick="closeModal('codeGsModal')" class="px-4 py-2 rounded-xl bg-stone-200 text-stone-800 text-xs font-bold">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TV FULLSCREEN OVERLAY ==================== -->
+  <div id="tvOverlay" class="hidden fixed inset-0 z-50 party-header-bg text-white flex flex-col items-center justify-center p-6 text-center">
+    <button onclick="exitTvMode()" class="fixed top-5 right-5 px-4 py-2 rounded-xl bg-black/40 hover:bg-black/60 border border-amber-300/40 text-xs font-bold">✕ Thoát trình chiếu</button>
+    <div id="tvFlagSlot" class="w-28 h-16 mb-3 flag-shadow"></div>
+    <div class="text-sm uppercase tracking-widest text-amber-300 font-bold">Đảng bộ xã Giồng Riềng • Tỉnh An Giang</div>
+    <h2 class="font-serif-vn text-2xl sm:text-4xl font-black mt-1">CHI BỘ TRƯỜNG THCS MAI THỊ HỒNG HẠNH</h2>
+    <p class="text-sm sm:text-base text-amber-100 mt-2">Quét mã QR bên dưới để tải tài liệu sinh hoạt Chi bộ tháng hiện hành</p>
+    <div class="mt-6 bg-white p-5 rounded-3xl border-4 border-amber-400 shadow-2xl">
+      <div id="tvQrCanvas"></div>
+    </div>
+    <div id="tvUrlText" class="mt-4 text-xs sm:text-sm font-mono text-amber-200/90 break-all max-w-xl"></div>
+  </div>
+
+  <script>
+    // ==================== BIỂU TƯỢNG CỜ ĐẢNG & CỜ TỔ QUỐC TUNG BAY ====================
+    function buildDualFlagSvg(uid, className) {
+      return '<svg viewBox="0 0 144 88" xmlns="http://www.w3.org/2000/svg" class="' + (className || 'w-full h-full') + '" role="img" aria-label="Cờ Đảng Cộng sản Việt Nam và Cờ Tổ quốc">' +
+        '<defs>' +
+          '<linearGradient id="flagR_' + uid + '" x1="0%" y1="0%" x2="100%" y2="0%">' +
+            '<stop offset="0%" stop-color="#c8161d"/>' +
+            '<stop offset="30%" stop-color="#f0232b"/>' +
+            '<stop offset="68%" stop-color="#d21820"/>' +
+            '<stop offset="100%" stop-color="#ec2128"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="flagL_' + uid + '" x1="0%" y1="0%" x2="100%" y2="0%">' +
+            '<stop offset="0%" stop-color="#d61b22"/>' +
+            '<stop offset="32%" stop-color="#f2272f"/>' +
+            '<stop offset="72%" stop-color="#cf171e"/>' +
+            '<stop offset="100%" stop-color="#ee2229"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="gold_' + uid + '" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#ffef59"/>' +
+            '<stop offset="55%" stop-color="#ffd51c"/>' +
+            '<stop offset="100%" stop-color="#f3b600"/>' +
+          '</linearGradient>' +
+          '<filter id="sh_' + uid + '" x="-15%" y="-15%" width="130%" height="130%">' +
+            '<feDropShadow dx="1" dy="1.5" stdDeviation="1.4" flood-color="#5c0000" flood-opacity="0.45"/>' +
+          '</filter>' +
+        '</defs>' +
+        '<path d="M60,8 C72,6 82,11 94,18 C105,23 121,21 137,28 L137,79 C121,72 105,74 94,69 C82,62 72,58 60,60 Z" fill="url(#flagR_' + uid + ')" stroke="#a30d15" stroke-width="0.4"/>' +
+        '<path filter="url(#sh_' + uid + ')" d="M7,9 C21,7 31,13 43,20 C54,25 70,23 84,28 L84,80 C70,75 54,77 43,72 C31,65 21,61 7,63 Z" fill="url(#flagL_' + uid + ')" stroke="#a30d15" stroke-width="0.4"/>' +
+        '<path filter="url(#sh_' + uid + ')" d="M97.1,30.0 L100.7,39.9 L112.1,40.0 L103.0,46.2 L106.4,56.2 L97.1,50.2 L87.8,56.2 L91.2,46.2 L82.1,40.0 L93.5,39.9 Z" fill="url(#gold_' + uid + ')"/>' +
+        '<g transform="translate(2.5, 2.0)" filter="url(#sh_' + uid + ')">' +
+          '<path d="M54.0,37.0 L52.8,35.2 L49.0,31.8 L45.2,29.8 L41.0,29.0 L40.8,29.2 L40.8,30.2 L41.5,31.0 L42.5,31.2 L45.5,33.2 L48.2,36.2 L50.0,40.0 L50.2,43.5 L50.0,43.8 L50.0,45.0 L49.5,45.8 L48.8,45.8 L46.0,43.5 L43.8,41.2 L42.5,40.5 L40.2,38.5 L40.0,38.0 L42.2,35.0 L42.0,33.8 L40.5,32.8 L38.5,32.8 L37.8,33.2 L35.0,33.5 L34.2,33.8 L33.8,34.5 L30.8,37.2 L28.8,39.8 L28.8,40.8 L32.8,44.0 L33.8,44.0 L35.8,42.0 L36.2,42.0 L40.0,45.0 L42.5,47.5 L43.8,48.2 L45.2,49.8 L45.2,50.0 L44.2,50.8 L43.2,50.8 L43.0,51.0 L40.2,51.5 L40.0,51.2 L36.2,50.5 L35.8,50.0 L32.8,48.5 L31.5,47.5 L30.0,47.0 L29.2,47.2 L23.5,52.2 L23.2,52.8 L23.2,53.8 L23.5,54.2 L24.5,55.2 L26.0,55.8 L27.2,55.2 L30.2,52.8 L31.2,52.2 L33.5,53.8 L34.5,54.0 L36.8,55.2 L38.2,55.5 L39.2,56.0 L40.2,56.0 L40.5,56.2 L45.8,56.2 L46.0,56.0 L47.0,56.0 L48.5,55.5 L50.0,54.8 L51.2,54.8 L53.5,56.2 L55.2,56.2 L56.8,55.2 L57.2,54.0 L57.2,53.2 L54.2,50.0 L55.0,49.0 L55.2,47.5 L56.0,46.0 L56.0,43.0 L55.2,41.5 L55.2,40.0 Z" fill="url(#gold_' + uid + ')"/>' +
+        '</g>' +
+      '</svg>';
+    }
+
+    // ==================== HẰNG SỐ & 8 CHUYÊN MỤC ====================
+    const STORAGE_KEY = 'CHIBO_MTHH_PORTAL_V2';
+    const IDB_NAME = 'CHIBO_MTHH_FILES_DB';
+    const IDB_STORE = 'files';
+
+    const CATEGORIES = [
+      { key: 'cap_tren', short: 'VB cấp trên', label: 'Văn bản triển khai của cấp trên', icon: '🏛️', folder: '01_Van_ban_cap_tren' },
+      { key: 'tuyen_truyen', short: 'Tuyên truyền', label: 'Văn bản tuyên truyền', icon: '📣', folder: '02_Van_ban_tuyen_truyen' },
+      { key: 'chuong_trinh_hop', short: 'CT họp tháng', label: 'Chương trình họp Chi bộ hàng tháng', icon: '🗓️', folder: '03_Chuong_trinh_hop_hang_thang' },
+      { key: 'ke_hoach', short: 'Kế hoạch CB', label: 'Kế hoạch của Chi bộ', icon: '📋', folder: '04_Ke_hoach_Chi_bo' },
+      { key: 'bao_cao', short: 'Báo cáo', label: 'Báo cáo tháng, quý, năm', icon: '📊', folder: '05_Bao_cao_thang_quy_nam' },
+      { key: 'kiem_tra_giam_sat', short: 'KT - Giám sát', label: 'Công tác kiểm tra, giám sát', icon: '🔍', folder: '06_Kiem_tra_giam_sat' },
+      { key: 'cong_khai', short: 'Công khai', label: 'Công khai tài chính & hoạt động', icon: '📢', folder: '07_Cong_khai' },
+      { key: 'chuyen_de', short: 'Chuyên đề', label: 'Sinh hoạt chuyên đề', icon: '📑', folder: '08_chuyen_de' }
+    ];
+
+    const SAMPLE_DOCS = [
+      {
+        id: 'mau_1',
+        tieuDe: '[Mẫu minh họa] Văn bản triển khai nhiệm vụ trọng tâm công tác Đảng',
+        soHieu: 'Mẫu .../CV-ĐU',
+        chuyenMuc: 'cap_tren',
+        ngayBanHanh: '2026-12-02',
+        coQuan: 'Đảng ủy cấp trên',
+        thangNam: '12/2026',
+        tomTat: 'Tài liệu mẫu minh họa vị trí lưu trữ văn bản chỉ đạo, hướng dẫn từ cấp trên để Đảng viên nghiên cứu trước kỳ họp.',
+        luotTai: 0,
+        ghim: true,
+        laMau: true
+      },
+      {
+        id: 'mau_2',
+        tieuDe: '[Mẫu minh họa] Đề cương tuyên truyền sinh hoạt Chi bộ tháng 12/2026',
+        soHieu: 'Mẫu .../ĐC-BTG',
+        chuyenMuc: 'tuyen_truyen',
+        ngayBanHanh: '2026-12-03',
+        coQuan: 'Ban Tuyên giáo',
+        thangNam: '12/2026',
+        tomTat: 'Tài liệu mẫu minh họa bản tin tuyên truyền định kỳ, học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh.',
+        luotTai: 0,
+        ghim: false,
+        laMau: true
+      },
+      {
+        id: 'mau_3',
+        tieuDe: '[Mẫu minh họa] Chương trình sinh hoạt Chi bộ thường kỳ tháng 12/2026',
+        soHieu: 'Mẫu .../CT-CB',
+        chuyenMuc: 'chuong_trinh_hop',
+        ngayBanHanh: '2026-12-03',
+        coQuan: 'Chi bộ Trường THCS Mai Thị Hồng Hạnh',
+        thangNam: '12/2026',
+        tomTat: 'Khung nội dung sinh hoạt Chi bộ định kỳ, thông tin thời sự, đánh giá nhiệm vụ tháng trước và thảo luận nghị quyết tháng mới.',
+        luotTai: 0,
+        ghim: true,
+        laMau: true
+      },
+      {
+        id: 'mau_4',
+        tieuDe: '[Mẫu minh họa] Kế hoạch công tác xây dựng Đảng năm học 2026–2027',
+        soHieu: 'Mẫu .../KH-CB',
+        chuyenMuc: 'ke_hoach',
+        ngayBanHanh: '2026-09-15',
+        coQuan: 'Chi bộ Trường THCS Mai Thị Hồng Hạnh',
+        thangNam: '09/2026',
+        tomTat: 'Mẫu đăng tải kế hoạch năm học, kế hoạch sinh hoạt chuyên đề và kế hoạch phát triển đảng viên.',
+        luotTai: 0,
+        ghim: false,
+        laMau: true
+      },
+      {
+        id: 'mau_5',
+        tieuDe: '[Mẫu minh họa] Báo cáo tổng kết công tác Chi bộ quý IV/2026',
+        soHieu: 'Mẫu .../BC-CB',
+        chuyenMuc: 'bao_cao',
+        ngayBanHanh: '2026-12-18',
+        coQuan: 'Chi bộ Trường THCS Mai Thị Hồng Hạnh',
+        thangNam: '12/2026',
+        tomTat: 'Mẫu báo cáo định kỳ tháng, quý, năm phục vụ Đảng viên đóng góp ý kiến trước khi thông qua.',
+        luotTai: 0,
+        ghim: false,
+        laMau: true
+      },
+      {
+        id: 'mau_6',
+        tieuDe: '[Mẫu minh họa] Kế hoạch kiểm tra, giám sát thường xuyên năm 2026',
+        soHieu: 'Mẫu .../KH-KTGS',
+        chuyenMuc: 'kiem_tra_giam_sat',
+        ngayBanHanh: '2026-10-10',
+        coQuan: 'Chi ủy Chi bộ',
+        thangNam: '10/2026',
+        tomTat: 'Mẫu văn bản lưu trữ lịch kiểm tra, giám sát chuyên đề đối với Đảng viên theo phân công.',
+        luotTai: 0,
+        ghim: false,
+        laMau: true
+      },
+      {
+        id: 'mau_7',
+        tieuDe: '[Mẫu minh họa] Bảng công khai thu - chi đảng phí tháng 12/2026',
+        soHieu: 'Mẫu .../CK-CB',
+        chuyenMuc: 'cong_khai',
+        ngayBanHanh: '2026-12-20',
+        coQuan: 'Chi bộ Trường THCS Mai Thị Hồng Hạnh',
+        thangNam: '12/2026',
+        tomTat: 'Mẫu bảng công khai tài chính, đảng phí và kết quả bình xét thi đua định kỳ.',
+        luotTai: 0,
+        ghim: false,
+        laMau: true
+      },
+      {
+        id: 'mau_8',
+        tieuDe: '[Mẫu minh họa] Tài liệu sinh hoạt chuyên đề quý IV/2026',
+        soHieu: 'Mẫu .../CĐ-CB',
+        chuyenMuc: 'chuyen_de',
+        ngayBanHanh: '2026-12-15',
+        coQuan: 'Chi bộ Trường THCS Mai Thị Hồng Hạnh',
+        thangNam: '12/2026',
+        tomTat: 'Tài liệu mẫu minh họa nội dung sinh hoạt chuyên đề, bồi dưỡng lý luận chính trị và nâng cao chất lượng sinh hoạt Chi bộ.',
+        luotTai: 0,
+        ghim: false,
+        laMau: true
+      }
+    ];
+
+    let state = {
+      docs: [],
+      settings: {
+        gasUrl: '',
+        adminPassLocal: 'chibo2026',
+        rootFolderUrl: '',
+        rootFolderName: 'CHI_BO_THCS_MAI_THI_HONG_HANH',
+        sheetUrl: '',
+        hideSamples: false,
+        viewMode: 'table'
+      },
+      isAdmin: false,
+      activeAdminPass: '',
+      pendingFile: null, // { fileName, mimeType, fileSize, base64 }
+      activeTab: 'docs',
+      selectedCategory: 'all',
+      selectedMonth: '',
+      searchQuery: '',
+      lastCustomQrDataUrl: ''
+    };
+
+    // ==================== INDEXED DB (LƯU TỆP TẠM OFFLINE KHI CHƯA NỐI DRIVE) ====================
+    function openIdb() {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) return resolve(null);
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = (e) => resolve(e.target.result);
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    async function saveLocalFileBlob(docId, fileObj) {
+      const db = await openIdb();
+      if (!db) return;
+      return new Promise((resolve) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put({ id: docId, ...fileObj });
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      });
+    }
+
+    async function getLocalFileBlob(docId) {
+      const db = await openIdb();
+      if (!db) return null;
+      return new Promise((resolve) => {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(docId);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    async function deleteLocalFileBlob(docId) {
+      const db = await openIdb();
+      if (!db) return;
+      return new Promise((resolve) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).delete(docId);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      });
+    }
+
+    // ==================== TIỆN ÍCH ====================
+    function stripTones(s) {
+      return String(s || '')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+        .toLowerCase();
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatBytes(bytes) {
+      const n = Number(bytes) || 0;
+      if (n <= 0) return '';
+      if (n < 1024) return n + ' B';
+      if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+      return (n / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function formatDateVn(iso) {
+      if (!iso) return '—';
+      const parts = String(iso).slice(0, 10).split('-');
+      if (parts.length === 3) return parts[2] + '/' + parts[1] + '/' + parts[0];
+      return iso;
+    }
+
+    function getCategory(key) {
+      return CATEGORIES.find((c) => c.key === key) || { key: 'khac', short: 'Khác', label: 'Văn bản khác', icon: '📄', folder: '00_Van_ban_khac' };
+    }
+
+    function extractDriveIdFromUrl(url) {
+      if (!url) return '';
+      const m1 = url.match(/\/d\/([a-zA-Z0-9_-]{10,})/);
+      if (m1) return m1[1];
+      const m2 = url.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
+      if (m2) return m2[1];
+      return '';
+    }
+
+    function buildGasGetUrl(baseUrl, action) {
+      const sep = baseUrl.includes('?') ? '&' : '?';
+      return baseUrl + sep + 'action=' + encodeURIComponent(action);
+    }
+
+    function getPortalBaseUrl() {
+      const href = window.location.href.split('#')[0].split('?')[0];
+      return href.startsWith('http') ? href : 'https://chibo-thcs-maithihonghanh.vercel.app/';
+    }
+
+    function startLiveClock() {
+      const update = () => {
+        const now = new Date();
+        const txt = now.toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' }) +
+          ' • ' + now.toLocaleTimeString('vi-VN');
+        const el = document.getElementById('liveClock');
+        if (el) el.textContent = txt;
+      };
+      update();
+      setInterval(update, 1000);
+    }
+
+    // ==================== LƯU TRỮ & ĐỒNG BỘ GOOGLE DRIVE ====================
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          docs: state.docs,
+          settings: state.settings
+        }));
+      } catch (e) {
+        console.error('Lỗi lưu localStorage:', e);
+      }
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.docs)) state.docs = parsed.docs;
+          if (parsed.settings) state.settings = { ...state.settings, ...parsed.settings };
+        }
+      } catch (e) {}
+      if (!state.docs || state.docs.length === 0) {
+        state.docs = SAMPLE_DOCS.map((d) => ({ ...d }));
+      }
+    }
+
+    function updateDriveBadge() {
+      const dot = document.getElementById('driveSyncDot');
+      const txt = document.getElementById('driveSyncText');
+      const hasUrl = state.settings.gasUrl && state.settings.gasUrl.includes('/exec');
+      if (hasUrl) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        txt.textContent = 'Đã kết nối Google Drive';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        txt.textContent = 'Lưu tạm trên máy (Chưa nối Drive)';
+      }
+
+      const rootLink = document.getElementById('openRootDriveLink');
+      const sheetLink = document.getElementById('openSheetLink');
+      if (state.settings.rootFolderUrl) {
+        rootLink.href = state.settings.rootFolderUrl;
+        rootLink.classList.remove('hidden');
+      } else {
+        rootLink.classList.add('hidden');
+      }
+      if (state.settings.sheetUrl) {
+        sheetLink.href = state.settings.sheetUrl;
+        sheetLink.classList.remove('hidden');
+      } else {
+        sheetLink.classList.add('hidden');
+      }
+    }
+
+    async function saveGasUrl() {
+      const val = document.getElementById('gasUrlInput').value.trim();
+      const status = document.getElementById('gasConnectStatus');
+      if (!val) {
+        state.settings.gasUrl = '';
+        saveLocalState();
+        updateDriveBadge();
+        status.innerHTML = '<span class="text-amber-700 font-semibold">Đã xóa địa chỉ. Hệ thống chuyển sang chế độ lưu tạm trên máy.</span>';
+        return;
+      }
+      if (val.includes('script.googleusercontent.com/macros/echo')) {
+        status.innerHTML = '<span class="text-rose-700 font-bold">Đây là link chuyển hướng tạm thời. Vui lòng dán đúng link gốc có dạng https://script.google.com/macros/s/.../exec</span>';
+        return;
+      }
+      state.settings.gasUrl = val;
+      saveLocalState();
+      updateDriveBadge();
+      status.innerHTML = '<span class="text-emerald-700 font-bold">✅ Đã lưu địa chỉ Web App (/exec). Đang kiểm tra kết nối...</span>';
+      await testGasConnection();
+      await syncFromCloud(false);
+    }
+
+    async function testGasConnection() {
+      const url = document.getElementById('gasUrlInput').value.trim() || state.settings.gasUrl;
+      const status = document.getElementById('gasConnectStatus');
+      if (!url || !url.includes('/exec')) {
+        status.innerHTML = '<span class="text-rose-700 font-bold">Vui lòng nhập đường dẫn hợp lệ kết thúc bằng /exec</span>';
+        return;
+      }
+      status.innerHTML = '<span class="text-blue-700 font-semibold">⏳ Đang kết nối Google Drive & Google Sheets...</span>';
+      try {
+        const res = await fetch(buildGasGetUrl(url, 'ping'), { method: 'GET', redirect: 'follow' });
+        const data = await res.json();
+        if (data && data.success) {
+          state.settings.rootFolderUrl = data.rootFolderUrl || '';
+          state.settings.rootFolderName = data.rootFolderName || 'CHI_BO_THCS_MAI_THI_HONG_HANH';
+          state.settings.sheetUrl = data.sheetUrl || '';
+          saveLocalState();
+          updateDriveBadge();
+          status.innerHTML = '<span class="text-emerald-700 font-bold">✅ Kết nối thành công! Thư mục Drive: <b>' + escapeHtml(state.settings.rootFolderName) + '</b> (' + (data.totalDocs || 0) + ' văn bản trên Sheets).</span>';
+        } else {
+          status.innerHTML = '<span class="text-amber-700 font-bold">⚠️ Phản hồi chưa hợp lệ: ' + escapeHtml(JSON.stringify(data)) + '</span>';
+        }
+      } catch (err) {
+        status.innerHTML = '<span class="text-rose-700 font-bold">❌ Không kết nối được (' + escapeHtml(err.message) + '). Kiểm tra lại quyền "Bất kỳ ai (Anyone)" khi triển khai Apps Script.</span>';
+      }
+    }
+
+    async function syncFromCloud(showAlert) {
+      const url = state.settings.gasUrl;
+      if (!url || !url.includes('/exec')) {
+        if (showAlert) alert('Vui lòng kết nối URL Google Apps Script (/exec) ở tab "Kết nối Drive & Cài đặt" trước.');
+        return;
+      }
+      try {
+        const res = await fetch(buildGasGetUrl(url, 'list'), { method: 'GET', redirect: 'follow' });
+        const data = await res.json();
+        if (data && data.success && Array.isArray(data.docs)) {
+          if (data.rootFolderUrl) state.settings.rootFolderUrl = data.rootFolderUrl;
+          if (data.sheetUrl) state.settings.sheetUrl = data.sheetUrl;
+          const realDocs = data.docs.map((d) => ({ ...d, laMau: false, syncedDrive: true }));
+          state.docs = realDocs.length > 0 ? realDocs : SAMPLE_DOCS.map((d) => ({ ...d }));
+          saveLocalState();
+          updateDriveBadge();
+          renderAll();
+          if (showAlert) alert('✅ Đã đồng bộ ' + realDocs.length + ' văn bản từ Google Drive & Google Sheets!');
+        }
+      } catch (err) {
+        if (showAlert) alert('❌ Không đồng bộ được từ Drive: ' + err.message);
+      }
+    }
+
+    // ==================== RENDER GIAO DIỆN ====================
+    function renderFlagSlots() {
+      const slots = [
+        ['headerFlagSlot', 'hdr'],
+        ['loginFlagSlot', 'lgn'],
+        ['footerFlagSlot', 'ftr'],
+        ['printFlagSlot', 'prt'],
+        ['tvFlagSlot', 'tvf']
+      ];
+      slots.forEach(([id, uid]) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = buildDualFlagSvg(uid, id === 'printFlagSlot' ? 'w-20 h-12' : 'w-full h-full');
+      });
+    }
+
+    function populateCategorySelects() {
+      const flt = document.getElementById('categoryFilter');
+      flt.innerHTML = '<option value="all">Tất cả ' + CATEGORIES.length + ' chuyên mục</option>' +
+        CATEGORIES.map((c) => '<option value="' + c.key + '">' + c.icon + ' ' + escapeHtml(c.label) + '</option>').join('');
+      flt.value = state.selectedCategory;
+
+      const docCat = document.getElementById('docCategoryField');
+      docCat.innerHTML = CATEGORIES.map((c) => '<option value="' + c.key + '">' + c.icon + ' ' + escapeHtml(c.label) + ' (' + c.folder + ')</option>').join('');
+    }
+
+    function populateMonthFilter() {
+      const sel = document.getElementById('monthFilter');
+      const months = [...new Set(state.docs.map((d) => d.thangNam).filter(Boolean))].sort((a, b) => {
+        const pa = String(a).split('/');
+        const pb = String(b).split('/');
+        const keyA = pa.length === 2 ? Number(pa[1]) * 100 + Number(pa[0]) : 0;
+        const keyB = pb.length === 2 ? Number(pb[1]) * 100 + Number(pb[0]) : 0;
+        if (keyA !== keyB) return keyB - keyA;
+        return String(b).localeCompare(String(a));
+      });
+      sel.innerHTML = '<option value="">Tất cả kỳ/tháng</option>' +
+        months.map((m) => '<option value="' + escapeHtml(m) + '">Tháng ' + escapeHtml(m) + '</option>').join('');
+      sel.value = state.selectedMonth;
+    }
+
+    function renderCategoryCards() {
+      const visibleBase = state.docs.filter((d) => !state.settings.hideSamples || !d.laMau);
+      const allBtn = document.getElementById('catCard_all');
+      const isAll = state.selectedCategory === 'all';
+      allBtn.className = isAll
+        ? 'cat-card text-left p-3 rounded-2xl border-2 border-[#9b0f1a] bg-[#9b0f1a] text-white shadow-sm transition'
+        : 'cat-card text-left p-3 rounded-2xl border border-amber-200/80 bg-white hover:border-[#9b0f1a] text-stone-800 shadow-sm transition';
+      document.getElementById('catCount_all').textContent = visibleBase.length + ' VB';
+
+      CATEGORIES.forEach((c) => {
+        const btn = document.getElementById('catCard_' + c.key);
+        if (!btn) return;
+        const cnt = visibleBase.filter((d) => d.chuyenMuc === c.key).length;
+        const active = state.selectedCategory === c.key;
+        btn.className = active
+          ? 'cat-card text-left p-3 rounded-2xl border-2 border-[#9b0f1a] bg-[#9b0f1a] text-white shadow-sm transition'
+          : 'cat-card text-left p-3 rounded-2xl border border-amber-200/80 bg-white hover:border-[#9b0f1a] text-stone-800 shadow-sm transition';
+        btn.innerHTML = '<div class="text-lg">' + c.icon + '</div>' +
+          '<div class="text-[11px] font-bold leading-tight mt-1">' + escapeHtml(c.short) + '</div>' +
+          '<div class="text-xs font-extrabold mt-1 ' + (active ? 'text-amber-300' : 'text-[#9b0f1a]') + '">' + cnt + ' VB</div>';
+      });
+    }
+
+    function getFilteredDocs() {
+      const q = stripTones(state.searchQuery);
+      return state.docs
+        .filter((d) => {
+          if (state.settings.hideSamples && d.laMau) return false;
+          if (state.selectedCategory !== 'all' && d.chuyenMuc !== state.selectedCategory) return false;
+          if (state.selectedMonth && d.thangNam !== state.selectedMonth) return false;
+          if (q) {
+            const hay = stripTones([d.tieuDe, d.soHieu, d.coQuan, d.tomTat, d.fileName].join(' '));
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => {
+          if (!!b.ghim !== !!a.ghim) return b.ghim ? 1 : -1;
+          return String(b.ngayBanHanh || '').localeCompare(String(a.ngayBanHanh || ''));
+        });
+    }
+
+    function renderDocs() {
+      const list = getFilteredDocs();
+      document.getElementById('resultCountText').textContent = 'Đang hiển thị ' + list.length + ' văn bản';
+      const box = document.getElementById('docsContainer');
+
+      if (list.length === 0) {
+        box.innerHTML = '<div class="bg-white rounded-2xl border border-dashed border-stone-300 p-10 text-center text-stone-500 text-sm">' +
+          'Không tìm thấy văn bản phù hợp. ' +
+          (state.isAdmin ? '<button onclick="openDocModal()" class="text-[#9b0f1a] font-bold underline">Đính kèm văn bản mới lên Drive ngay</button>' : '') +
+          '</div>';
+        return;
+      }
+
+      if (state.settings.viewMode === 'table') {
+        box.innerHTML = '<div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm overflow-hidden">' +
+          '<div class="overflow-x-auto custom-scrollbar">' +
+          '<table class="w-full text-left border-collapse text-xs">' +
+          '<thead class="bg-[#7a0b15] text-amber-100 uppercase text-[11px] font-bold">' +
+            '<tr>' +
+              '<th class="py-3 px-3 min-w-[260px]">Trích yếu / Tiêu đề văn bản</th>' +
+              '<th class="py-3 px-3 w-36">Chuyên mục</th>' +
+              '<th class="py-3 px-2.5 w-28">Số hiệu / Ngày</th>' +
+              '<th class="py-3 px-3 w-44">Tệp lưu trữ</th>' +
+              '<th class="py-3 px-3 w-44 text-center">Thao tác</th>' +
+            '</tr>' +
+          '</thead>' +
+          '<tbody class="divide-y divide-stone-200">' +
+          list.map((d) => {
+            const cat = getCategory(d.chuyenMuc);
+            const hasDrive = !!d.driveFileId || !!d.driveViewUrl;
+            const hasLocal = !!d.hasLocalBlob;
+            const fileBadge = hasDrive
+              ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold text-[11px]">☁️ Drive' + (d.fileSize ? ' • ' + formatBytes(d.fileSize) : '') + '</span>' +
+                (d.fileName ? '<div class="text-[11px] text-stone-500 truncate max-w-[160px] mt-0.5" title="' + escapeHtml(d.fileName) + '">' + escapeHtml(d.fileName) + '</div>' : '')
+              : (hasLocal
+                ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-semibold text-[11px]">💻 Lưu tạm máy</span>' +
+                  '<div class="text-[11px] text-stone-500 truncate max-w-[160px] mt-0.5">' + escapeHtml(d.fileName || '') + '</div>'
+                : '<span class="text-[11px] text-stone-400 italic">' + (d.laMau ? 'Bản mẫu xem nhanh' : 'Chưa đính kèm tệp') + '</span>');
+
+            const adminBtns = state.isAdmin
+              ? '<button onclick="openDocModal(\'' + escapeHtml(d.id) + '\')" class="px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-[#7a0b15] font-bold" title="Sửa / Thay tệp">✏️</button>' +
+                '<button onclick="deleteDocument(\'' + escapeHtml(d.id) + '\')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold" title="Xóa văn bản">🗑️</button>'
+              : '';
+
+            return '<tr class="hover:bg-amber-50/40 transition">' +
+              '<td class="py-3 px-3">' +
+                '<div class="flex flex-wrap items-center gap-1.5">' +
+                  (d.ghim ? '<span class="px-1.5 py-0.5 rounded bg-[#9b0f1a] text-amber-200 text-[10px] font-bold">📌 GHIM</span>' : '') +
+                  (d.laMau ? '<span class="px-1.5 py-0.5 rounded bg-stone-200 text-stone-700 text-[10px] font-bold">Mẫu minh họa</span>' : '') +
+                  '<span class="font-bold text-stone-900 text-xs sm:text-[13px]">' + escapeHtml(d.tieuDe) + '</span>' +
+                '</div>' +
+                (d.tomTat ? '<div class="text-[11px] text-stone-500 mt-1 line-clamp-2">' + escapeHtml(d.tomTat) + '</div>' : '') +
+              '</td>' +
+              '<td class="py-3 px-3"><span class="inline-block px-2 py-1 rounded-lg bg-amber-50 border border-amber-200 text-[#7a0b15] font-semibold text-[11px]">' + cat.icon + ' ' + escapeHtml(cat.short) + '</span></td>' +
+              '<td class="py-3 px-2.5">' +
+                '<div class="font-semibold text-stone-800">' + escapeHtml(d.soHieu || '—') + '</div>' +
+                '<div class="text-[11px] text-stone-500">' + formatDateVn(d.ngayBanHanh) + '</div>' +
+              '</td>' +
+              '<td class="py-3 px-3">' + fileBadge + '</td>' +
+              '<td class="py-3 px-3 text-center">' +
+                '<div class="flex items-center justify-center gap-1">' +
+                  '<button onclick="openPreviewModal(\'' + escapeHtml(d.id) + '\')" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold" title="Xem nhanh">👁️ Xem</button>' +
+                  '<button onclick="downloadDocument(\'' + escapeHtml(d.id) + '\')" class="px-2.5 py-1.5 rounded-lg bg-[#9b0f1a] hover:bg-[#7a0b15] text-white font-bold" title="Tải về">⬇️ Tải</button>' +
+                  adminBtns +
+                '</div>' +
+                '<div class="text-[10px] text-stone-400 mt-1">Lượt tải: ' + (d.luotTai || 0) + '</div>' +
+              '</td>' +
+            '</tr>';
+          }).join('') +
+          '</tbody></table></div></div>';
+      } else {
+        box.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">' +
+          list.map((d) => {
+            const cat = getCategory(d.chuyenMuc);
+            const hasDrive = !!d.driveFileId || !!d.driveViewUrl;
+            const adminBtns = state.isAdmin
+              ? '<button onclick="openDocModal(\'' + escapeHtml(d.id) + '\')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-[#7a0b15] text-xs font-bold">✏️</button>' +
+                '<button onclick="deleteDocument(\'' + escapeHtml(d.id) + '\')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold">🗑️</button>'
+              : '';
+            return '<div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-4 flex flex-col justify-between hover:border-[#9b0f1a] transition">' +
+              '<div>' +
+                '<div class="flex items-center justify-between gap-2 mb-2">' +
+                  '<span class="px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-[#7a0b15] text-[11px] font-bold">' + cat.icon + ' ' + escapeHtml(cat.short) + '</span>' +
+                  '<span class="text-[11px] text-stone-500">' + formatDateVn(d.ngayBanHanh) + '</span>' +
+                '</div>' +
+                '<h3 class="font-bold text-stone-900 text-sm leading-snug">' + (d.ghim ? '📌 ' : '') + escapeHtml(d.tieuDe) + '</h3>' +
+                (d.laMau ? '<span class="inline-block mt-1 px-1.5 py-0.5 rounded bg-stone-200 text-stone-700 text-[10px] font-bold">Mẫu minh họa</span>' : '') +
+                (d.tomTat ? '<p class="text-xs text-stone-600 mt-2 line-clamp-3">' + escapeHtml(d.tomTat) + '</p>' : '') +
+                '<div class="mt-2.5 text-[11px] text-stone-500">' +
+                  (hasDrive ? '☁️ Lưu trên Google Drive' + (d.fileName ? ': <b>' + escapeHtml(d.fileName) + '</b>' : '') : (d.hasLocalBlob ? '💻 Lưu tạm trên máy: ' + escapeHtml(d.fileName || '') : 'Số hiệu: ' + escapeHtml(d.soHieu || '—'))) +
+                '</div>' +
+              '</div>' +
+              '<div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between gap-2">' +
+                '<span class="text-[11px] text-stone-400">Tải: ' + (d.luotTai || 0) + '</span>' +
+                '<div class="flex items-center gap-1.5">' +
+                  '<button onclick="openPreviewModal(\'' + escapeHtml(d.id) + '\')" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold">👁️ Xem</button>' +
+                  '<button onclick="downloadDocument(\'' + escapeHtml(d.id) + '\')" class="px-3 py-1.5 rounded-lg bg-[#9b0f1a] hover:bg-[#7a0b15] text-white text-xs font-bold">⬇️ Tải về</button>' +
+                  adminBtns +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          }).join('') +
+        '</div>';
+      }
+    }
+
+    function renderDriveTab() {
+      const statsEl = document.getElementById('driveFolderStats');
+      statsEl.innerHTML = CATEGORIES.map((c) => {
+        const docsInCat = state.docs.filter((d) => d.chuyenMuc === c.key && !d.laMau);
+        const onDrive = docsInCat.filter((d) => d.driveFileId || d.driveViewUrl).length;
+        return '<div class="p-3.5 rounded-2xl bg-amber-50/50 border border-amber-200/80">' +
+          '<div class="flex items-center justify-between">' +
+            '<span class="text-lg">' + c.icon + '</span>' +
+            '<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-white border border-amber-200 text-[#7a0b15]">' + onDrive + ' trên Drive</span>' +
+          '</div>' +
+          '<div class="text-xs font-bold text-stone-800 mt-1.5">' + escapeHtml(c.short) + '</div>' +
+          '<div class="text-[10px] font-mono text-stone-500 mt-0.5 truncate">' + c.folder + '</div>' +
+        '</div>';
+      }).join('');
+
+      const realFiles = state.docs.filter((d) => d.driveFileId || d.driveViewUrl || d.hasLocalBlob);
+      const wrap = document.getElementById('driveFilesTableWrap');
+      if (realFiles.length === 0) {
+        wrap.innerHTML = '<div class="p-6 text-center text-xs text-stone-500 bg-stone-50 rounded-xl border border-dashed border-stone-300">' +
+          'Chưa có tệp nào được đính kèm. Đăng nhập <b>Quản trị Chi bộ</b> và bấm <b>📤 Đính kèm tệp mới lên Drive</b> để tải tài liệu thật vào các thư mục trên.' +
+          '</div>';
+        return;
+      }
+
+      wrap.innerHTML = '<h3 class="text-xs font-bold text-stone-700 mb-2">Danh sách tệp đã đính kèm (' + realFiles.length + ' tệp)</h3>' +
+        '<div class="overflow-x-auto custom-scrollbar"><table class="w-full text-left text-xs border-collapse">' +
+        '<thead class="bg-stone-100 text-stone-700 text-[11px] uppercase"><tr>' +
+          '<th class="py-2 px-3">Tên tệp / Văn bản</th>' +
+          '<th class="py-2 px-3">Thư mục chuyên mục</th>' +
+          '<th class="py-2 px-3">Nơi lưu</th>' +
+          '<th class="py-2 px-3">Dung lượng</th>' +
+          '<th class="py-2 px-3 text-center">Mở</th>' +
+        '</tr></thead><tbody class="divide-y divide-stone-200">' +
+        realFiles.map((d) => {
+          const cat = getCategory(d.chuyenMuc);
+          const isDrive = !!(d.driveFileId || d.driveViewUrl);
+          return '<tr>' +
+            '<td class="py-2 px-3"><div class="font-bold text-stone-900">' + escapeHtml(d.fileName || d.tieuDe) + '</div><div class="text-[11px] text-stone-500">' + escapeHtml(d.tieuDe) + '</div></td>' +
+            '<td class="py-2 px-3 font-mono text-[11px] text-stone-600">' + cat.folder + '</td>' +
+            '<td class="py-2 px-3">' + (isDrive ? '<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-[11px]">☁️ Google Drive</span>' : '<span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-bold text-[11px]">💻 Lưu tạm máy</span>') + '</td>' +
+            '<td class="py-2 px-3 text-stone-600">' + (formatBytes(d.fileSize) || '—') + '</td>' +
+            '<td class="py-2 px-3 text-center">' +
+              '<button onclick="openPreviewModal(\'' + escapeHtml(d.id) + '\')" class="px-2.5 py-1 rounded bg-stone-100 hover:bg-stone-200 font-bold mr-1">Xem</button>' +
+              (d.driveViewUrl ? '<a href="' + escapeHtml(d.driveViewUrl) + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-emerald-700 text-white font-bold">Drive ↗</a>' : '') +
+            '</td></tr>';
+        }).join('') +
+        '</tbody></table></div>';
+    }
+
+    // ==================== MÃ QR ====================
+    function makeQrDataUrl(text, cellSize) {
+      if (typeof qrcode === 'undefined') return '';
+      const qr = qrcode(0, 'M');
+      qr.addData(text);
+      qr.make();
+      return qr.createDataURL(cellSize || 6, 4);
+    }
+
+    function renderQrBoard() {
+      const base = getPortalBaseUrl();
+      document.getElementById('portalUrlDisplay').textContent = base;
+      const portalImg = makeQrDataUrl(base, 7);
+      document.getElementById('qrCanvas_portal').innerHTML = portalImg
+        ? '<img src="' + portalImg + '" class="w-40 h-40 sm:w-44 sm:h-44 block" alt="QR Cổng Chi bộ" />'
+        : '<div class="p-4 text-xs text-rose-600">Không tải được thư viện QR</div>';
+
+      const grid = document.getElementById('categoryQrGrid');
+      grid.innerHTML = CATEGORIES.map((c) => {
+        const catUrl = base + '?cat=' + encodeURIComponent(c.key);
+        const src = makeQrDataUrl(catUrl, 5);
+        return '<div class="qr-card bg-white rounded-2xl border border-amber-200/90 shadow-sm p-4 flex flex-col items-center text-center">' +
+          '<div class="text-xs font-extrabold text-[#7a0b15] min-h-[34px] flex items-center gap-1">' + c.icon + ' ' + escapeHtml(c.short) + '</div>' +
+          '<div class="mt-2 p-2 bg-white rounded-xl border border-[#9b0f1a]/40">' +
+            '<img src="' + src + '" class="w-32 h-32 block" alt="QR ' + escapeHtml(c.short) + '" />' +
+          '</div>' +
+          '<div class="text-[11px] text-stone-500 mt-2 line-clamp-1">' + escapeHtml(c.label) + '</div>' +
+          '<button onclick="downloadSingleQr(\'cat_' + c.key + '\', \'QR_' + c.folder + '.png\')" class="no-print mt-2 px-3 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-[11px] font-bold">⬇️ Tải QR</button>' +
+        '</div>';
+      }).join('');
+
+      const driveDocs = state.docs.filter((d) => d.driveViewUrl || d.driveFileId).slice(0, 6);
+      const docGrid = document.getElementById('docQrGrid');
+      if (driveDocs.length === 0) {
+        docGrid.innerHTML = '<div class="sm:col-span-2 lg:col-span-3 p-4 rounded-xl bg-white border border-dashed border-stone-300 text-xs text-stone-500 text-center">Chưa có văn bản nào lưu trên Google Drive. Khi tải văn bản lên Drive, mã QR trỏ thẳng tới tệp sẽ tự xuất hiện tại đây.</div>';
+      } else {
+        docGrid.innerHTML = driveDocs.map((d) => {
+          const link = d.driveViewUrl || ('https://drive.google.com/file/d/' + d.driveFileId + '/view');
+          const src = makeQrDataUrl(link, 4);
+          return '<div class="bg-white rounded-2xl border border-stone-200 shadow-sm p-3 flex items-center gap-3">' +
+            '<img src="' + src + '" class="w-20 h-20 rounded-lg border border-stone-300 shrink-0" alt="QR văn bản" />' +
+            '<div class="min-w-0 flex-1">' +
+              '<div class="text-xs font-bold text-stone-900 line-clamp-2">' + escapeHtml(d.tieuDe) + '</div>' +
+              '<div class="text-[10px] text-emerald-700 font-semibold mt-1">☁️ Google Drive</div>' +
+              '<button data-url="' + escapeHtml(link) + '" onclick="copyText(this.dataset.url)" class="mt-1.5 text-[11px] text-[#9b0f1a] font-bold hover:underline">📋 Sao chép link</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+    }
+
+    function downloadSingleQr(type, filename) {
+      let url = '';
+      if (type === 'portal') url = getPortalBaseUrl();
+      else if (type === 'custom') url = document.getElementById('customQrUrl').value.trim();
+      else if (type.startsWith('cat_')) url = getPortalBaseUrl() + '?cat=' + encodeURIComponent(type.slice(4));
+      if (!url) return;
+      const dataUrl = makeQrDataUrl(url, 10);
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = filename;
+      a.click();
+    }
+
+    function openCustomQrModal() {
+      document.getElementById('customQrModal').classList.remove('hidden');
+    }
+
+    function renderCustomQr() {
+      const title = document.getElementById('customQrTitle').value.trim() || 'Mã QR sinh hoạt Chi bộ';
+      const url = document.getElementById('customQrUrl').value.trim();
+      if (!url) return alert('Vui lòng dán đường dẫn.');
+      const dataUrl = makeQrDataUrl(url, 8);
+      state.lastCustomQrDataUrl = dataUrl;
+      document.getElementById('customQrCanvasWrap').innerHTML = '<img src="' + dataUrl + '" class="w-44 h-44 block" />';
+      document.getElementById('customQrLabel').textContent = title;
+      document.getElementById('customQrResult').classList.remove('hidden');
+      document.getElementById('customQrResult').classList.add('flex');
+    }
+
+    function openTvMode() {
+      const base = getPortalBaseUrl();
+      document.getElementById('tvQrCanvas').innerHTML = '<img src="' + makeQrDataUrl(base, 10) + '" class="w-64 h-64 sm:w-72 sm:h-72 block" />';
+      document.getElementById('tvUrlText').textContent = base;
+      document.getElementById('tvOverlay').classList.remove('hidden');
+      try {
+        if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+      } catch (e) {}
+    }
+
+    function exitTvMode() {
+      document.getElementById('tvOverlay').classList.add('hidden');
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+      } catch (e) {}
+    }
+
+    function printQrBoard() {
+      window.print();
+    }
+
+    function exportQrPosterPng() {
+      const width = 1240;
+      const height = 1754;
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#faf7f2';
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.strokeStyle = '#9b0f1a';
+      ctx.lineWidth = 14;
+      ctx.strokeRect(24, 24, width - 48, height - 48);
+      ctx.strokeStyle = '#d4a017';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(42, 42, width - 84, height - 84);
+
+      const grad = ctx.createLinearGradient(0, 0, width, 0);
+      grad.addColorStop(0, '#65070f');
+      grad.addColorStop(0.5, '#9b0f1a');
+      grad.addColorStop(1, '#65070f');
+      ctx.fillStyle = grad;
+      ctx.fillRect(46, 46, width - 92, 310);
+
+      const svgStr = buildDualFlagSvg('poster', '');
+      const svgDataUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgStr)));
+      const flagImg = new Image();
+      const qrImg = new Image();
+      const base = getPortalBaseUrl();
+      qrImg.src = makeQrDataUrl(base, 12);
+
+      let loaded = 0;
+      const finish = () => {
+        loaded++;
+        if (loaded < 2) return;
+        ctx.drawImage(flagImg, width / 2 - 110, 68, 220, 134);
+
+        ctx.fillStyle = '#fde68a';
+        ctx.font = 'bold 26px "Be Vietnam Pro", Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('ĐẢNG BỘ XÃ GIỒNG RIỀNG • TỈNH AN GIANG', width / 2, 246);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 38px "Be Vietnam Pro", Arial, sans-serif';
+        ctx.fillText('CHI BỘ TRƯỜNG THCS MAI THỊ HỒNG HẠNH', width / 2, 306);
+
+        ctx.fillStyle = '#7a0b15';
+        ctx.font = 'bold 42px "Be Vietnam Pro", Arial, sans-serif';
+        ctx.fillText('QUÉT MÃ QR TRA CỨU & TẢI TÀI LIỆU', width / 2, 460);
+
+        ctx.fillStyle = '#374151';
+        ctx.font = '600 24px "Be Vietnam Pro", Arial, sans-serif';
+        ctx.fillText('Phục vụ sinh hoạt Chi bộ hàng tháng • Lưu trữ trên Google Drive', width / 2, 512);
+
+        const qrSize = 640;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(width / 2 - qrSize / 2 - 24, 576, qrSize + 48, qrSize + 48);
+        ctx.strokeStyle = '#9b0f1a';
+        ctx.lineWidth = 8;
+        ctx.strokeRect(width / 2 - qrSize / 2 - 24, 576, qrSize + 48, qrSize + 48);
+        ctx.drawImage(qrImg, width / 2 - qrSize / 2, 600, qrSize, qrSize);
+
+        ctx.fillStyle = '#7a0b15';
+        ctx.font = 'bold 26px "Be Vietnam Pro", Arial, sans-serif';
+        ctx.fillText('CÁC CHUYÊN MỤC TÀI LIỆU TRÊN HỆ THỐNG', width / 2, 1340);
+
+        ctx.fillStyle = '#1f2937';
+        ctx.font = '600 22px "Be Vietnam Pro", Arial, sans-serif';
+        CATEGORIES.forEach((c, idx) => {
+          const col = idx % 2;
+          const row = Math.floor(idx / 2);
+          ctx.textAlign = 'left';
+          ctx.fillText('★  ' + c.label, 120 + col * 520, 1405 + row * 56);
+        });
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#6b7280';
+        ctx.font = '500 20px monospace';
+        ctx.fillText(base, width / 2, 1665);
+
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = 'Poster_QR_Chi_Bo_THCS_Mai_Thi_Hong_Hanh.png';
+        a.click();
+      };
+      flagImg.onload = finish;
+      qrImg.onload = finish;
+      flagImg.src = svgDataUrl;
+    }
+
+    // ==================== QUẢN TRỊ & ĐÍNH KÈM FILE LÊN DRIVE ====================
+    function onAdminAuthClick() {
+      if (state.isAdmin) {
+        logoutAdmin();
+      } else {
+        document.getElementById('loginErrorMsg').classList.add('hidden');
+        document.getElementById('adminLoginPass').value = '';
+        document.getElementById('loginModal').classList.remove('hidden');
+      }
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById('adminLoginPass').value.trim();
+      const err = document.getElementById('loginErrorMsg');
+      const submitBtn = document.getElementById('btnLoginSubmit');
+      err.classList.add('hidden');
+
+      const gasUrl = state.settings.gasUrl;
+      if (gasUrl && gasUrl.includes('/exec')) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Đang xác thực...';
+        try {
+          const res = await fetch(gasUrl, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'verifyAdmin', adminPassword: pass })
+          });
+          const data = await res.json();
+          if (data && data.success) {
+            state.isAdmin = true;
+            state.activeAdminPass = pass;
+            closeModal('loginModal');
+            updateAdminUI();
+            renderDocs();
+          } else {
+            err.textContent = (data && data.message) || 'Mật khẩu không chính xác.';
+            err.classList.remove('hidden');
+          }
+        } catch (networkErr) {
+          err.textContent = 'Không kết nối được máy chủ Apps Script để xác thực (' + networkErr.message + ').';
+          err.classList.remove('hidden');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Đăng nhập';
+        }
+        return;
+      }
+
+      const expected = state.settings.adminPassLocal || 'chibo2026';
+      if (pass === expected) {
+        state.isAdmin = true;
+        state.activeAdminPass = pass;
+        closeModal('loginModal');
+        updateAdminUI();
+        renderDocs();
+      } else {
+        err.textContent = 'Mật khẩu không chính xác.';
+        err.classList.remove('hidden');
+      }
+    }
+
+    function logoutAdmin() {
+      state.isAdmin = false;
+      state.activeAdminPass = '';
+      updateAdminUI();
+      renderDocs();
+    }
+
+    function updateAdminUI() {
+      const btn = document.getElementById('btnAdminAuth');
+      const uploadTop = document.getElementById('btnAdminUploadTop');
+      const bar = document.getElementById('adminToolbar');
+      if (state.isAdmin) {
+        btn.innerHTML = '<span>🔓</span> Đăng xuất Quản trị';
+        uploadTop.classList.remove('hidden');
+        bar.classList.remove('hidden');
+      } else {
+        btn.innerHTML = '<span>🔐</span> Quản trị Chi bộ';
+        uploadTop.classList.add('hidden');
+        bar.classList.add('hidden');
+      }
+    }
+
+    function openDocModal(docId) {
+      if (!state.isAdmin) {
+        onAdminAuthClick();
+        return;
+      }
+      removePendingFile();
+      document.getElementById('uploadProgressMsg').classList.add('hidden');
+      document.getElementById('existingFileHint').classList.add('hidden');
+
+      if (docId) {
+        const d = state.docs.find((x) => x.id === docId);
+        if (!d) return;
+        document.getElementById('docModalTitle').textContent = '✏️ Chỉnh sửa & Cập nhật tệp đính kèm';
+        document.getElementById('docIdField').value = d.id;
+        document.getElementById('docOldDriveIdField').value = d.driveFileId || '';
+        document.getElementById('docTitleField').value = d.tieuDe || '';
+        document.getElementById('docCategoryField').value = d.chuyenMuc || 'chuong_trinh_hop';
+        document.getElementById('docCodeField').value = d.soHieu || '';
+        document.getElementById('docDateField').value = String(d.ngayBanHanh || '').slice(0, 10);
+        document.getElementById('docMonthField').value = d.thangNam || '';
+        document.getElementById('docIssuerField').value = d.coQuan || '';
+        document.getElementById('docAuthorField').value = d.nguoiDang || '';
+        document.getElementById('docManualDriveUrlField').value = d.driveViewUrl || '';
+        document.getElementById('docSummaryField').value = d.tomTat || '';
+        document.getElementById('docPinField').checked = !!d.ghim;
+        if (d.fileName) {
+          const hint = document.getElementById('existingFileHint');
+          hint.textContent = 'Tệp hiện tại: ' + d.fileName + ' (chọn tệp mới ở trên nếu muốn thay thế)';
+          hint.classList.remove('hidden');
+        }
+      } else {
+        const today = new Date();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const yyyy = today.getFullYear();
+        document.getElementById('docModalTitle').textContent = '➕ Thêm văn bản & Đính kèm tệp lên Google Drive';
+        document.getElementById('docForm').reset();
+        document.getElementById('docIdField').value = '';
+        document.getElementById('docOldDriveIdField').value = '';
+        document.getElementById('docCategoryField').value = state.selectedCategory !== 'all' ? state.selectedCategory : 'chuong_trinh_hop';
+        document.getElementById('docDateField').value = today.toISOString().slice(0, 10);
+        document.getElementById('docMonthField').value = mm + '/' + yyyy;
+        document.getElementById('docIssuerField').value = 'Chi bộ Trường THCS Mai Thị Hồng Hạnh';
+      }
+      document.getElementById('docModal').classList.remove('hidden');
+    }
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || '');
+          const b64 = result.includes(',') ? result.split(',')[1] : result;
+          resolve(b64);
+        };
+        reader.onerror = () => reject(new Error('Không đọc được tệp đã chọn.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function processPickedFile(file) {
+      if (!file) return;
+      if (file.size > 20 * 1024 * 1024) {
+        alert('Tệp lớn hơn 20 MB có thể vượt giới hạn tải lên qua Google Apps Script. Bạn nên tải trực tiếp lên Google Drive rồi dán đường dẫn vào ô phía dưới.');
+      }
+      try {
+        const b64 = await readFileAsBase64(file);
+        state.pendingFile = {
+          fileName: file.name,
+          mimeType: file.type || 'application/octet-stream',
+          fileSize: file.size,
+          base64: b64
+        };
+        document.getElementById('selectedFileName').textContent = '📎 ' + file.name;
+        document.getElementById('selectedFileMeta').textContent = formatBytes(file.size) + ' • ' + (file.type || 'Tệp đính kèm');
+        document.getElementById('selectedFileInfo').classList.remove('hidden');
+
+        const titleInput = document.getElementById('docTitleField');
+        if (!titleInput.value.trim()) {
+          titleInput.value = file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ');
+        }
+      } catch (err) {
+        alert('❌ ' + err.message);
+      }
+    }
+
+    function handleDocFileSelect(e) {
+      const file = e.target.files[0];
+      if (file) processPickedFile(file);
+      e.target.value = '';
+    }
+
+    function removePendingFile() {
+      state.pendingFile = null;
+      document.getElementById('selectedFileInfo').classList.add('hidden');
+      document.getElementById('docFileInput').value = '';
+    }
+
+    async function saveDocument(e) {
+      e.preventDefault();
+      const prog = document.getElementById('uploadProgressMsg');
+      const submitBtn = document.getElementById('btnSaveDocSubmit');
+
+      const docId = document.getElementById('docIdField').value || ('vb_' + Date.now());
+      const oldDoc = state.docs.find((x) => x.id === docId) || {};
+      const manualUrl = document.getElementById('docManualDriveUrlField').value.trim();
+      const manualDriveId = extractDriveIdFromUrl(manualUrl);
+
+      const doc = {
+        ...oldDoc,
+        id: docId,
+        tieuDe: document.getElementById('docTitleField').value.trim(),
+        chuyenMuc: document.getElementById('docCategoryField').value,
+        soHieu: document.getElementById('docCodeField').value.trim(),
+        ngayBanHanh: document.getElementById('docDateField').value,
+        thangNam: document.getElementById('docMonthField').value.trim(),
+        coQuan: document.getElementById('docIssuerField').value.trim(),
+        nguoiDang: document.getElementById('docAuthorField').value.trim(),
+        tomTat: document.getElementById('docSummaryField').value.trim(),
+        ghim: document.getElementById('docPinField').checked,
+        oldDriveFileId: document.getElementById('docOldDriveIdField').value || '',
+        laMau: false,
+        luotTai: oldDoc.luotTai || 0
+      };
+
+      if (manualUrl && !state.pendingFile) {
+        doc.driveViewUrl = manualUrl;
+        if (manualDriveId) {
+          doc.driveFileId = manualDriveId;
+          doc.drivePreviewUrl = 'https://drive.google.com/file/d/' + manualDriveId + '/preview';
+          doc.driveDownloadUrl = 'https://drive.google.com/uc?export=download&id=' + manualDriveId;
+        }
+      }
+
+      const gasUrl = state.settings.gasUrl;
+      if (gasUrl && gasUrl.includes('/exec')) {
+        submitBtn.disabled = true;
+        prog.classList.remove('hidden');
+        prog.textContent = state.pendingFile
+          ? '⏳ Đang tải tệp "' + state.pendingFile.fileName + '" lên Google Drive và cập nhật danh mục...'
+          : '⏳ Đang lưu thông tin văn bản lên Google Sheets...';
+        try {
+          const res = await fetch(gasUrl, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'saveDoc',
+              adminPassword: state.activeAdminPass || state.settings.adminPassLocal,
+              doc: doc,
+              file: state.pendingFile
+            })
+          });
+          const data = await res.json();
+          if (!data || !data.success) {
+            throw new Error((data && data.message) || 'Không nhận được xác nhận thành công từ Google Apps Script.');
+          }
+          if (Array.isArray(data.docs)) {
+            state.docs = data.docs.map((x) => ({ ...x, laMau: false }));
+          } else if (data.doc) {
+            const idx = state.docs.findIndex((x) => x.id === data.doc.id);
+            if (idx >= 0) state.docs[idx] = data.doc;
+            else state.docs.unshift(data.doc);
+          }
+          saveLocalState();
+          renderAll();
+          closeModal('docModal');
+          alert('✅ ' + (data.message || 'Đã lưu và tải tệp lên Google Drive!'));
+        } catch (err) {
+          prog.textContent = '❌ Lỗi tải lên Google Drive: ' + err.message;
+        } finally {
+          submitBtn.disabled = false;
+        }
+      } else {
+        if (state.pendingFile) {
+          await saveLocalFileBlob(docId, state.pendingFile);
+          doc.fileName = state.pendingFile.fileName;
+          doc.mimeType = state.pendingFile.mimeType;
+          doc.fileSize = state.pendingFile.fileSize;
+          doc.hasLocalBlob = true;
+        }
+        const idx = state.docs.findIndex((x) => x.id === docId);
+        if (idx >= 0) state.docs[idx] = doc;
+        else state.docs.unshift(doc);
+        saveLocalState();
+        renderAll();
+        closeModal('docModal');
+        alert('Đã lưu tạm văn bản trên máy này. Để mọi Đảng viên đều xem và tải được tệp trên Google Drive, hãy dán URL /exec ở tab "Kết nối Drive & Cài đặt".');
+      }
+    }
+
+    async function deleteDocument(docId) {
+      if (!state.isAdmin) return;
+      const d = state.docs.find((x) => x.id === docId);
+      if (!d) return;
+      if (!confirm('Xóa văn bản "' + d.tieuDe + '"?' + (d.driveFileId ? '\n(Tệp tương ứng trên Google Drive cũng sẽ được chuyển vào thùng rác.)' : ''))) return;
+
+      const gasUrl = state.settings.gasUrl;
+      if (gasUrl && gasUrl.includes('/exec') && !d.laMau) {
+        try {
+          const res = await fetch(gasUrl, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'deleteDoc',
+              adminPassword: state.activeAdminPass || state.settings.adminPassLocal,
+              id: docId,
+              deleteDriveFile: true
+            })
+          });
+          const data = await res.json();
+          if (data && data.success && Array.isArray(data.docs)) {
+            await deleteLocalFileBlob(docId);
+            state.docs = data.docs.map((x) => ({ ...x, laMau: false }));
+          } else {
+            throw new Error((data && data.message) || 'Lỗi xóa trên máy chủ');
+          }
+        } catch (err) {
+          alert('❌ Không xóa được trên Drive: ' + err.message);
+          return;
+        }
+      } else {
+        await deleteLocalFileBlob(docId);
+        state.docs = state.docs.filter((x) => x.id !== docId);
+      }
+      saveLocalState();
+      renderAll();
+    }
+
+    // ==================== XEM TRƯỚC & TẢI VỀ ====================
+    async function openPreviewModal(docId) {
+      const d = state.docs.find((x) => x.id === docId);
+      if (!d) return;
+      const cat = getCategory(d.chuyenMuc);
+      document.getElementById('previewTitle').textContent = d.tieuDe;
+      document.getElementById('previewSubtitle').textContent = cat.label + ' • ' + (d.soHieu || 'Chưa có số hiệu') + ' • ' + formatDateVn(d.ngayBanHanh);
+
+      const openTab = document.getElementById('previewOpenNewTab');
+      const dlBtn = document.getElementById('previewDownloadBtn');
+      dlBtn.onclick = () => downloadDocument(docId);
+
+      const body = document.getElementById('previewBody');
+      const fid = d.driveFileId || extractDriveIdFromUrl(d.driveViewUrl || '');
+      if (fid) {
+        const previewUrl = d.drivePreviewUrl || ('https://drive.google.com/file/d/' + fid + '/preview');
+        openTab.href = d.driveViewUrl || ('https://drive.google.com/file/d/' + fid + '/view');
+        openTab.classList.remove('hidden');
+        body.innerHTML = '<iframe src="' + escapeHtml(previewUrl) + '" class="w-full h-full rounded-xl bg-white border border-stone-300" allow="autoplay"></iframe>';
+      } else if (d.hasLocalBlob) {
+        openTab.classList.add('hidden');
+        const blobRec = await getLocalFileBlob(docId);
+        if (blobRec && blobRec.base64) {
+          const dataUrl = 'data:' + (blobRec.mimeType || 'application/octet-stream') + ';base64,' + blobRec.base64;
+          if ((blobRec.mimeType || '').startsWith('image/')) {
+            body.innerHTML = '<img src="' + dataUrl + '" class="max-w-full max-h-full rounded-xl shadow" />';
+          } else if ((blobRec.mimeType || '').includes('pdf')) {
+            body.innerHTML = '<iframe src="' + dataUrl + '" class="w-full h-full rounded-xl bg-white"></iframe>';
+          } else {
+            body.innerHTML = '<div class="bg-white p-8 rounded-2xl border border-stone-200 text-center max-w-md">' +
+              '<div class="text-4xl mb-2">📄</div>' +
+              '<div class="font-bold text-stone-800">' + escapeHtml(blobRec.fileName) + '</div>' +
+              '<div class="text-xs text-stone-500 mt-1">' + formatBytes(blobRec.fileSize) + ' • Bấm <b>Tải về</b> để mở bằng Word/Excel/PowerPoint.</div></div>';
+          }
+        }
+      } else {
+        openTab.classList.add('hidden');
+        body.innerHTML = '<div class="bg-white p-6 sm:p-10 rounded-2xl border border-stone-200 shadow-sm max-w-2xl w-full text-stone-800 space-y-3">' +
+          '<div class="text-center border-b border-stone-200 pb-3">' +
+            '<div class="text-xs font-bold uppercase text-[#9b0f1a]">Chi bộ Trường THCS Mai Thị Hồng Hạnh</div>' +
+            '<h4 class="font-serif-vn text-lg font-black mt-1">' + escapeHtml(d.tieuDe) + '</h4>' +
+            '<div class="text-xs text-stone-500 mt-1">' + escapeHtml(d.soHieu || '') + ' • ' + formatDateVn(d.ngayBanHanh) + '</div>' +
+          '</div>' +
+          '<p class="text-sm leading-relaxed">' + escapeHtml(d.tomTat || 'Văn bản chưa có tệp đính kèm. Bấm Tải về để xuất bản nháp Word (.doc).') + '</p>' +
+        '</div>';
+      }
+
+      document.getElementById('previewModal').classList.remove('hidden');
+    }
+
+    async function downloadDocument(docId) {
+      const d = state.docs.find((x) => x.id === docId);
+      if (!d) return;
+
+      d.luotTai = (Number(d.luotTai) || 0) + 1;
+      saveLocalState();
+      renderDocs();
+
+      if (state.settings.gasUrl && state.settings.gasUrl.includes('/exec') && !d.laMau) {
+        fetch(state.settings.gasUrl, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'incrementDownload', id: docId })
+        }).catch(() => {});
+      }
+
+      const fid = d.driveFileId || extractDriveIdFromUrl(d.driveViewUrl || '');
+      if (fid) {
+        const dlUrl = d.driveDownloadUrl || ('https://drive.google.com/uc?export=download&id=' + fid);
+        window.open(dlUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      if (d.hasLocalBlob) {
+        const blobRec = await getLocalFileBlob(docId);
+        if (blobRec && blobRec.base64) {
+          const byteChars = atob(blobRec.base64);
+          const arr = new Uint8Array(byteChars.length);
+          for (let i = 0; i < byteChars.length; i++) arr[i] = byteChars.charCodeAt(i);
+          const blob = new Blob([arr], { type: blobRec.mimeType || 'application/octet-stream' });
+          const objUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = objUrl;
+          a.download = blobRec.fileName || 'tai_lieu_chi_bo';
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(objUrl), 1500);
+          return;
+        }
+      }
+
+      const htmlDoc = '<html><head><meta charset="utf-8"><title>' + escapeHtml(d.tieuDe) + '</title></head>' +
+        '<body style="font-family:Times New Roman,serif;line-height:1.6;">' +
+        '<div style="text-align:center;font-weight:bold;">ĐẢNG BỘ XÃ GIỒNG RIỀNG<br/>CHI BỘ TRƯỜNG THCS MAI THỊ HỒNG HẠNH</div>' +
+        '<hr/><h2 style="text-align:center;">' + escapeHtml(d.tieuDe) + '</h2>' +
+        '<p><b>Số hiệu:</b> ' + escapeHtml(d.soHieu || '...') + ' | <b>Ngày ban hành:</b> ' + formatDateVn(d.ngayBanHanh) + '</p>' +
+        '<p>' + escapeHtml(d.tomTat || '') + '</p></body></html>';
+      const blob = new Blob(['\ufeff', htmlDoc], { type: 'application/msword' });
+      const objUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = objUrl;
+      a.download = (stripTones(d.tieuDe).replace(/[^a-z0-9]+/g, '_').slice(0, 48) || 'van_ban_chi_bo') + '.doc';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(objUrl), 1500);
+    }
+
+    // ==================== CÀI ĐẶT, SAO LƯU & ĐIỀU HƯỚNG ====================
+    async function changeAdminPassword() {
+      const np = document.getElementById('newAdminPassInput').value.trim();
+      if (np.length < 4) return alert('Mật khẩu mới cần tối thiểu 4 ký tự.');
+      if (state.settings.gasUrl && state.settings.gasUrl.includes('/exec')) {
+        if (!state.isAdmin) return alert('Hãy đăng nhập Quản trị Chi bộ trước khi đổi mật khẩu trên máy chủ.');
+        try {
+          const res = await fetch(state.settings.gasUrl, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'updatePassword',
+              adminPassword: state.activeAdminPass,
+              newPassword: np
+            })
+          });
+          const data = await res.json();
+          if (!data || !data.success) return alert('❌ ' + ((data && data.message) || 'Không đổi được mật khẩu máy chủ.'));
+        } catch (err) {
+          return alert('❌ Lỗi kết nối: ' + err.message);
+        }
+      }
+      state.settings.adminPassLocal = np;
+      state.activeAdminPass = np;
+      saveLocalState();
+      document.getElementById('newAdminPassInput').value = '';
+      alert('✅ Đã cập nhật mật khẩu quản trị thành công!');
+    }
+
+    function exportBackupJson() {
+      const { adminPassLocal, ...safeSettings } = state.settings;
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), docs: state.docs, settings: safeSettings }, null, 2)], { type: 'application/json' });
+      const objUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = objUrl;
+      a.download = 'Sao_Luu_Chi_Bo_THCS_MTHH_' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(objUrl), 1500);
+    }
+
+    function importBackupJson(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (Array.isArray(data.docs)) state.docs = data.docs;
+          if (data.settings) state.settings = { ...state.settings, ...data.settings };
+          document.getElementById('gasUrlInput').value = state.settings.gasUrl || '';
+          saveLocalState();
+          updateDriveBadge();
+          renderAll();
+          alert('✅ Đã khôi phục danh mục sao lưu thành công!');
+        } catch (err) {
+          alert('❌ Tệp sao lưu không hợp lệ.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function clearLocalCache() {
+      if (!confirm('Xóa bộ nhớ tạm trên trình duyệt này? (Các tệp đã lưu trên Google Drive và Google Sheets sẽ không bị ảnh hưởng.)')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      if (window.indexedDB) indexedDB.deleteDatabase(IDB_NAME);
+      location.reload();
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['docs', 'qr', 'drive', 'settings'].forEach((t) => {
+        document.getElementById('tab_' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const isActive = btn.dataset.tab === tab;
+        btn.className = isActive
+          ? 'nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-[#5e070e] shadow transition'
+          : 'nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-amber-50 hover:bg-white/15 transition';
+      });
+      if (tab === 'qr') renderQrBoard();
+      if (tab === 'drive') renderDriveTab();
+    }
+
+    function jumpToCategory(key) {
+      state.selectedCategory = key;
+      document.getElementById('categoryFilter').value = key;
+      renderCategoryCards();
+      renderDocs();
+    }
+
+    function onSearchInput() {
+      state.searchQuery = document.getElementById('searchInput').value;
+      renderDocs();
+    }
+
+    function onFilterChange() {
+      state.selectedCategory = document.getElementById('categoryFilter').value;
+      state.selectedMonth = document.getElementById('monthFilter').value;
+      renderCategoryCards();
+      renderDocs();
+    }
+
+    function toggleViewMode(mode) {
+      state.settings.viewMode = mode;
+      document.getElementById('btnViewTable').className = mode === 'table'
+        ? 'flex-1 py-2.5 rounded-xl text-xs font-bold bg-[#9b0f1a] text-white transition'
+        : 'flex-1 py-2.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition';
+      document.getElementById('btnViewCard').className = mode === 'card'
+        ? 'flex-1 py-2.5 rounded-xl text-xs font-bold bg-[#9b0f1a] text-white transition'
+        : 'flex-1 py-2.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition';
+      saveLocalState();
+      renderDocs();
+    }
+
+    function toggleHideSamples(checked) {
+      state.settings.hideSamples = checked;
+      saveLocalState();
+      renderCategoryCards();
+      renderDocs();
+    }
+
+    function resetFilters() {
+      state.selectedCategory = 'all';
+      state.selectedMonth = '';
+      state.searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('categoryFilter').value = 'all';
+      document.getElementById('monthFilter').value = '';
+      renderCategoryCards();
+      renderDocs();
+    }
+
+    function openCodeGsModal() {
+      document.getElementById('codeGsModal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function copyText(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt)
+          .then(() => alert('Đã sao chép đường dẫn!'))
+          .catch(() => prompt('Sao chép đường dẫn bên dưới:', txt));
+      } else {
+        prompt('Sao chép đường dẫn bên dưới:', txt);
+      }
+    }
+
+    function setupDragAndDrop() {
+      const dz = document.getElementById('dropZone');
+      if (!dz) return;
+      ['dragenter', 'dragover'].forEach((ev) => {
+        dz.addEventListener(ev, (e) => {
+          e.preventDefault();
+          dz.classList.add('bg-amber-100/70', 'border-[#9b0f1a]');
+        });
+      });
+      ['dragleave', 'drop'].forEach((ev) => {
+        dz.addEventListener(ev, (e) => {
+          e.preventDefault();
+          dz.classList.remove('bg-amber-100/70', 'border-[#9b0f1a]');
+        });
+      });
+      dz.addEventListener('drop', (e) => {
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) processPickedFile(f);
+      });
+    }
+
+    function renderAll() {
+      populateMonthFilter();
+      renderCategoryCards();
+      renderDocs();
+      if (state.activeTab === 'qr') renderQrBoard();
+      if (state.activeTab === 'drive') renderDriveTab();
+    }
+
+    // ==================== KHỞI TẠO ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFlagSlots();
+      startLiveClock();
+      loadLocalState();
+      populateCategorySelects();
+      setupDragAndDrop();
+
+      document.getElementById('gasUrlInput').value = state.settings.gasUrl || '';
+      document.getElementById('hideSamplesCheckbox').checked = !!state.settings.hideSamples;
+      toggleViewMode(state.settings.viewMode || 'table');
+      updateDriveBadge();
+      updateAdminUI();
+
+      // Hỗ trợ mở thẳng chuyên mục khi quét mã QR (?cat=...)
+      const params = new URLSearchParams(window.location.search);
+      const catParam = params.get('cat');
+      if (catParam && CATEGORIES.some((c) => c.key === catParam)) {
+        state.selectedCategory = catParam;
+        document.getElementById('categoryFilter').value = catParam;
+      }
+
+      renderAll();
+
+      // Tự động đồng bộ danh sách mới nhất từ Google Drive/Sheets nếu đã cấu hình URL
+      if (state.settings.gasUrl && state.settings.gasUrl.includes('/exec')) {
+        syncFromCloud(false);
+      }
+    });
+  </script>
+</body>
+</html>
