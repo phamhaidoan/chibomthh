@@ -88,7 +88,6 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5 relative z-10">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div class="flex items-center gap-3.5 sm:gap-4">
-          <!-- BIỂU TƯỢNG CỜ ĐẢNG & CỜ TỔ QUỐC TUNG BAY -->
           <div class="shrink-0 flag-shadow bg-white/10 border border-amber-300/35 rounded-2xl p-1.5 sm:p-2 backdrop-blur-sm">
             <div id="headerFlagSlot" class="w-16 h-10 sm:w-20 sm:h-12 flex items-center justify-center"></div>
           </div>
@@ -106,7 +105,6 @@
           </div>
         </div>
 
-        <!-- STATUS & ADMIN CONTROLS -->
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <div id="driveSyncBadge" onclick="switchTab('settings')" class="cursor-pointer px-3 py-1.5 rounded-xl bg-black/25 hover:bg-black/35 border border-amber-300/30 text-[11px] font-semibold flex items-center gap-1.5 transition" title="Bấm để cấu hình kết nối Google Drive">
             <span id="driveSyncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
@@ -123,7 +121,6 @@
         </div>
       </div>
 
-      <!-- NAVIGATION BAR -->
       <nav class="mt-4 pt-3 border-t border-white/15 flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1">
         <button data-tab="docs" onclick="switchTab('docs')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-[#5e070e] shadow transition">
           📚 Kho tài liệu Chi bộ
@@ -147,7 +144,6 @@
 
     <!-- ==================== TAB 1: KHO TÀI LIỆU CHI BỘ ==================== -->
     <section id="tab_docs" class="space-y-5">
-      <!-- KPI / CATEGORY QUICK CARDS (TẤT CẢ + 8 CHUYÊN MỤC) -->
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2.5">
         <button onclick="jumpToCategory('all')" id="catCard_all" class="cat-card text-left p-3 rounded-2xl border-2 border-[#9b0f1a] bg-[#9b0f1a] text-white shadow-sm transition">
           <div class="text-lg">🗂️</div>
@@ -164,7 +160,6 @@
         <button onclick="jumpToCategory('chuyen_de')" id="catCard_chuyen_de" class="cat-card text-left p-3 rounded-2xl border border-amber-200/80 bg-white hover:border-[#9b0f1a] shadow-sm transition"></button>
       </div>
 
-      <!-- ADMIN BANNER (WHEN LOGGED IN) -->
       <div id="adminToolbar" class="hidden rounded-2xl bg-gradient-to-r from-amber-50 to-red-50 border border-amber-300 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div class="text-xs font-extrabold text-[#7a0b15] flex items-center gap-1.5">
@@ -184,7 +179,6 @@
         </div>
       </div>
 
-      <!-- SEARCH & FILTER BAR -->
       <div class="bg-white rounded-2xl border border-amber-200/70 shadow-sm p-4 space-y-3">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
           <div class="md:col-span-5">
@@ -216,7 +210,6 @@
         </div>
       </div>
 
-      <!-- DOCUMENTS LIST CONTAINER -->
       <div id="docsContainer"></div>
     </section>
 
@@ -228,7 +221,7 @@
             BẢNG MÃ QR SINH HOẠT CHI BỘ
           </h2>
           <p class="text-xs text-stone-600 mt-0.5">
-            Đảng viên dùng camera điện thoại hoặc Zalo quét mã để mở nhanh kho văn bản hoặc từng chuyên mục sinh hoạt hàng tháng.
+            Quét từng mã QR bên dưới bằng camera điện thoại hoặc Zalo để <b>mở thẳng vào đúng thư mục Google Drive</b> tương ứng và tải tài liệu.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -247,12 +240,11 @@
         </div>
       </div>
 
-      <!-- PRINT HEADER (ONLY ON PRINT) -->
       <div class="print-only hidden text-center pb-4 border-b-2 border-[#9b0f1a] mb-4">
         <div id="printFlagSlot" class="flex justify-center mb-2"></div>
         <div class="text-xs font-bold uppercase text-[#9b0f1a]">Đảng bộ xã Giồng Riềng • Tỉnh An Giang</div>
-        <h2 class="font-serif-vn text-xl font-black text-[#65070f] mt-1">BẢNG MÃ QR TRA CỨU TÀI LIỆU CHI BỘ TRƯỜNG THCS MAI THỊ HỒNG HẠNH</h2>
-        <div class="text-xs text-stone-600 mt-1">Quét mã bằng Zalo hoặc Camera điện thoại để xem và tải tài liệu lưu trên Google Drive</div>
+        <h2 class="font-serif-vn text-xl font-black text-[#65070f] mt-1">BẢNG MÃ QR THƯ MỤC TÀI LIỆU CHI BỘ TRƯỜNG THCS MAI THỊ HỒNG HẠNH</h2>
+        <div class="text-xs text-stone-600 mt-1">Quét mã bằng Zalo hoặc Camera điện thoại để mở thẳng thư mục Google Drive của từng chuyên mục</div>
       </div>
 
       <!-- MASTER PORTAL QR CARD -->
@@ -269,18 +261,28 @@
           </h3>
           <p id="portalUrlDisplay" class="text-xs font-mono text-stone-600 break-all bg-white border border-stone-200 px-3 py-1.5 rounded-lg inline-block"></p>
           <div class="no-print flex flex-wrap justify-center md:justify-start gap-2 pt-1">
-            <button onclick="copyText(getPortalBaseUrl())" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-bold text-stone-800">📋 Sao chép đường dẫn</button>
-            <button onclick="downloadSingleQr('portal', 'QR_Cong_Thong_Tin_Chi_Bo_MTHH.png')" class="px-3 py-1.5 rounded-lg bg-[#9b0f1a] hover:bg-[#7a0b15] text-xs font-bold text-white">⬇️ Tải ảnh QR</button>
+            <button onclick="copyText(getPortalBaseUrl())" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-bold text-stone-800">📋 Sao chép link web</button>
+            <button onclick="downloadSingleQr('portal', 'QR_Cong_Thong_Tin_Chi_Bo_MTHH.png')" class="px-3 py-1.5 rounded-lg bg-[#9b0f1a] hover:bg-[#7a0b15] text-xs font-bold text-white">⬇️ Tải QR web</button>
+            <a id="masterRootDriveBtn" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-xs font-bold text-white">📂 Mở thư mục gốc Drive</a>
+            <button onclick="downloadSingleQr('root_drive', 'QR_Thu_Muc_Goc_Drive_Chi_Bo.png')" class="px-3 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300 text-xs font-bold">⬇️ Tải QR gốc Drive</button>
           </div>
         </div>
       </div>
 
-      <!-- CATEGORY QR GRID -->
+      <!-- CATEGORY QR GRID (DIRECT GOOGLE DRIVE FOLDER LINKS) -->
       <div>
-        <h3 class="font-bold text-sm text-[#7a0b15] mb-3 flex items-center gap-2">
-          <span>📂 Mã QR truy cập nhanh từng chuyên mục</span>
-        </h3>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="font-bold text-sm text-[#7a0b15] flex items-center gap-2">
+            <span>📂 Mã QR truy cập thẳng thư mục Google Drive từng chuyên mục</span>
+          </h3>
+          <button onclick="switchTab('settings')" class="no-print text-xs font-semibold text-blue-700 hover:underline">
+            ✏️ Chỉnh / dán lại link thư mục Drive
+          </button>
+        </div>
         <div id="categoryQrGrid" class="qr-print-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        <p class="no-print mt-3 text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2">
+          <b>Lưu ý quyền truy cập:</b> Hãy mở thư mục gốc <code>CHI_BO_THCS_MAI_THI_HONG_HANH</code> trên Google Drive → <b>Chia sẻ</b> → chọn <b>Bất kỳ ai có đường liên kết (Người xem)</b> để khi Đảng viên quét mã QR không bị hỏi xin quyền truy cập.
+        </p>
       </div>
 
       <!-- RECENT ATTACHED DOCUMENTS QR -->
@@ -326,46 +328,68 @@
     <!-- ==================== TAB 4: KẾT NỐI DRIVE & CÀI ĐẶT ==================== -->
     <section id="tab_settings" class="hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- LEFT: GAS + GOOGLE DRIVE SETUP -->
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-amber-200/80 shadow-sm p-5 space-y-4">
-          <div class="flex items-start justify-between gap-2 pb-3 border-b border-stone-100">
-            <div>
-              <h2 class="font-serif-vn text-base font-black text-[#7a0b15]">
-                ☁️ Kết nối Google Drive & Google Sheets (Apps Script)
-              </h2>
-              <p class="text-xs text-stone-600 mt-0.5">
-                Dán URL Web App kết thúc bằng <code class="text-rose-700 font-bold">/exec</code> của dự án Chi bộ để bật lưu trữ tệp trực tiếp lên Google Drive và đồng bộ cho toàn bộ Đảng viên.
-              </p>
-            </div>
-            <button onclick="openCodeGsModal()" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-[#7a0b15] text-xs font-extrabold border border-amber-300">
-              📋 Xem mã Code.gs
-            </button>
-          </div>
-
-          <div class="space-y-2">
-            <label class="block text-xs font-bold text-stone-700">URL Google Apps Script Web App (/exec)</label>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono focus:outline-none focus:border-[#9b0f1a]" />
-              <button onclick="saveGasUrl()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold transition shrink-0">
-                💾 Lưu địa chỉ
-              </button>
-              <button onclick="testGasConnection()" class="px-3.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-white text-xs font-bold transition shrink-0">
-                🔌 Kiểm tra
+        <div class="lg:col-span-7 space-y-5">
+          <!-- GAS + GOOGLE DRIVE SETUP -->
+          <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-5 space-y-4">
+            <div class="flex items-start justify-between gap-2 pb-3 border-b border-stone-100">
+              <div>
+                <h2 class="font-serif-vn text-base font-black text-[#7a0b15]">
+                  ☁️ Kết nối Google Drive & Google Sheets (Apps Script)
+                </h2>
+                <p class="text-xs text-stone-600 mt-0.5">
+                  Dán URL Web App kết thúc bằng <code class="text-rose-700 font-bold">/exec</code> của dự án Chi bộ để bật lưu trữ tệp trực tiếp lên Google Drive và tự động đồng bộ chính xác 8 link thư mục QR.
+                </p>
+              </div>
+              <button onclick="openCodeGsModal()" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-[#7a0b15] text-xs font-extrabold border border-amber-300">
+                📋 Xem mã Code.gs
               </button>
             </div>
-            <div id="gasConnectStatus" class="text-[11px] text-stone-500">
-              Khi chưa kết nối <code>/exec</code>, tệp tải lên sẽ lưu tạm trên trình duyệt (<code>IndexedDB</code>) của máy này.
+
+            <div class="space-y-2">
+              <label class="block text-xs font-bold text-stone-700">URL Google Apps Script Web App (/exec)</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono focus:outline-none focus:border-[#9b0f1a]" />
+                <button onclick="saveGasUrl()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold transition shrink-0">
+                  💾 Lưu địa chỉ
+                </button>
+                <button onclick="testGasConnection()" class="px-3.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-white text-xs font-bold transition shrink-0">
+                  🔌 Kiểm tra
+                </button>
+              </div>
+              <div id="gasConnectStatus" class="text-[11px] text-stone-500">
+                Khi chưa kết nối <code>/exec</code>, tệp tải lên sẽ lưu tạm trên trình duyệt (<code>IndexedDB</code>) của máy này.
+              </div>
+            </div>
+
+            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5 text-xs text-stone-700 space-y-1.5">
+              <div class="font-extrabold text-[#7a0b15]">Hướng dẫn thiết lập nhanh (một lần duy nhất):</div>
+              <ol class="list-decimal list-inside space-y-1">
+                <li>Dán mã <code>Mã.gs</code> mới vào dự án <a href="https://script.google.com" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-semibold">script.google.com</a>, nhấn <b>Ctrl + S</b>.</li>
+                <li>Bấm <b>Triển khai → Quản lý triển khai → Biểu tượng chỉnh sửa → Phiên bản mới → Triển khai</b> (chọn <b>Thực thi dưới dạng: Tôi</b> và <b>Người có quyền truy cập: Bất kỳ ai</b>).</li>
+                <li>Sao chép link <b>/exec</b> dán vào ô phía trên và bấm <b>💾 Lưu địa chỉ</b> (ứng dụng sẽ tự lấy đúng cả 8 link thư mục Drive).</li>
+              </ol>
             </div>
           </div>
 
-          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5 text-xs text-stone-700 space-y-1.5">
-            <div class="font-extrabold text-[#7a0b15]">Hướng dẫn thiết lập nhanh (một lần duy nhất):</div>
-            <ol class="list-decimal list-inside space-y-1">
-              <li>Bấm <b>📋 Xem mã Code.gs</b> ở góc phải, sao chép toàn bộ mã.</li>
-              <li>Mở <a href="https://script.google.com" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-semibold">script.google.com</a> bằng Gmail lưu trữ của Chi bộ, tạo <b>Dự án mới</b> và dán mã vào <code>Code.gs</code>, nhấn <b>Ctrl + S</b>.</li>
-              <li>Bấm <b>Triển khai → Tùy chọn triển khai mới → Ứng dụng web</b>. Chọn <b>Thực thi dưới dạng: Tôi</b> và <b>Người có quyền truy cập: Bất kỳ ai (Anyone)</b>.</li>
-              <li>Cấp quyền truy cập Google Drive & Google Sheets, sao chép link <b>/exec</b> dán vào ô phía trên và bấm <b>💾 Lưu địa chỉ</b>.</li>
-            </ol>
+          <!-- CUSTOM FOLDER URLS FOR QR CODES -->
+          <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-stone-100">
+              <div>
+                <h3 class="font-serif-vn text-sm font-black text-[#7a0b15]">📂 Đường dẫn Google Drive cho từng mã QR</h3>
+                <p class="text-[11px] text-stone-600 mt-0.5">
+                  Đã điền sẵn từ ảnh chụp bạn gửi (tự loại bỏ <code>/u/0/</code>). Bạn có thể dán bổ sung link mục <b>08 Chuyên đề</b> hoặc sửa lại nếu cần; khi nối <code>/exec</code>, hệ thống tự điền chính xác.
+                </p>
+              </div>
+            </div>
+            <div id="folderUrlInputsWrap" class="space-y-2"></div>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <button onclick="saveFolderUrls()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold transition">
+                💾 Lưu các đường dẫn QR
+              </button>
+              <button onclick="resetDefaultFolderUrls()" class="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 border border-stone-300 text-stone-800 text-xs font-bold transition">
+                ↺ Khôi phục link mặc định
+              </button>
+            </div>
           </div>
         </div>
 
@@ -453,7 +477,6 @@
         <input type="hidden" id="docIdField" />
         <input type="hidden" id="docOldDriveIdField" />
 
-        <!-- DRAG & DROP FILE UPLOAD ZONE -->
         <div id="dropZone" class="border-2 border-dashed border-[#9b0f1a]/40 hover:border-[#9b0f1a] bg-amber-50/40 rounded-2xl p-4 text-center transition">
           <div class="text-2xl">📤</div>
           <div class="text-xs font-extrabold text-[#7a0b15] mt-1">
@@ -481,7 +504,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="sm:col-span-2">
             <label class="block text-xs font-bold text-stone-700 mb-1">Tiêu đề văn bản *</label>
-            <input id="docTitleField" type="text" required placeholder="Ví dụ: Chương trình sinh hoạt Chi bộ tháng 01/2027" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs focus:outline-none focus:border-[#9b0f1a]" />
+            <input id="docTitleField" type="text" required placeholder="Ví dụ: Báo cáo tháng 01/2027" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs focus:outline-none focus:border-[#9b0f1a]" />
           </div>
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">Chuyên mục (Thư mục Drive) *</label>
@@ -489,7 +512,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">Số hiệu / Ký hiệu</label>
-            <input id="docCodeField" type="text" placeholder="Ví dụ: .../KH-CB" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs" />
+            <input id="docCodeField" type="text" placeholder="Ví dụ: .../BC-CB" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs" />
           </div>
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">Ngày ban hành</label>
@@ -579,12 +602,12 @@
       <div class="bg-stone-900 text-white px-5 py-3.5 flex items-center justify-between">
         <div>
           <h3 class="font-bold text-sm">Mã nguồn Google Apps Script (Code.gs)</h3>
-          <p class="text-[11px] text-stone-300">Lưu tệp trực tiếp vào thư mục Google Drive & đồng bộ Google Sheets</p>
+          <p class="text-[11px] text-stone-300">Lưu tệp vào Google Drive & tự động trả về link gốc của 8 thư mục QR</p>
         </div>
         <button onclick="closeModal('codeGsModal')" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 font-bold">✕</button>
       </div>
       <div class="p-4 bg-stone-950 text-amber-200 text-xs overflow-y-auto custom-scrollbar flex-1 leading-relaxed">
-        Sao chép đoạn mã <code>Code.gs</code> đã sửa lỗi để dán vào dự án <b>script.google.com</b> của Chi bộ (đảm bảo bật quyền <b>Thực thi dưới dạng: Tôi</b> và <b>Người có quyền truy cập: Bất kỳ ai</b>).
+        Sao chép đoạn mã <code>Mã.gs</code> mới nhất (có trả về <code>folderUrls</code> và hàm <code>capQuyenXemCongKhai()</code>) để dán vào dự án <b>script.google.com</b> của Chi bộ.
         <div class="mt-3 p-3 rounded-xl bg-white/10 text-emerald-300 font-mono text-[11px]">
           Thư mục gốc tự tạo: CHI_BO_THCS_MAI_THI_HONG_HANH (8 thư mục con: 01 → 08_chuyen_de)<br/>
           Bảng tính danh mục: CSDL_Chi_Bo_THCS_Mai_Thi_Hong_Hanh<br/>
@@ -646,20 +669,53 @@
       '</svg>';
     }
 
-    // ==================== HẰNG SỐ & 8 CHUYÊN MỤC ====================
+    // ==================== HẰNG SỐ & 8 CHUYÊN MỤC (GẮN SẴN LINK THƯ MỤC GOOGLE DRIVE) ====================
     const STORAGE_KEY = 'CHIBO_MTHH_PORTAL_V2';
     const IDB_NAME = 'CHIBO_MTHH_FILES_DB';
     const IDB_STORE = 'files';
+    const DEFAULT_ROOT_FOLDER_URL = 'https://drive.google.com/drive/folders/1Qvo1lyPeytjiMZIHY25Bjz276ZIo5eqM';
 
     const CATEGORIES = [
-      { key: 'cap_tren', short: 'VB cấp trên', label: 'Văn bản triển khai của cấp trên', icon: '🏛️', folder: '01_Van_ban_cap_tren' },
-      { key: 'tuyen_truyen', short: 'Tuyên truyền', label: 'Văn bản tuyên truyền', icon: '📣', folder: '02_Van_ban_tuyen_truyen' },
-      { key: 'chuong_trinh_hop', short: 'CT họp tháng', label: 'Chương trình họp Chi bộ hàng tháng', icon: '🗓️', folder: '03_Chuong_trinh_hop_hang_thang' },
-      { key: 'ke_hoach', short: 'Kế hoạch CB', label: 'Kế hoạch của Chi bộ', icon: '📋', folder: '04_Ke_hoach_Chi_bo' },
-      { key: 'bao_cao', short: 'Báo cáo', label: 'Báo cáo tháng, quý, năm', icon: '📊', folder: '05_Bao_cao_thang_quy_nam' },
-      { key: 'kiem_tra_giam_sat', short: 'KT - Giám sát', label: 'Công tác kiểm tra, giám sát', icon: '🔍', folder: '06_Kiem_tra_giam_sat' },
-      { key: 'cong_khai', short: 'Công khai', label: 'Công khai tài chính & hoạt động', icon: '📢', folder: '07_Cong_khai' },
-      { key: 'chuyen_de', short: 'Chuyên đề', label: 'Sinh hoạt chuyên đề', icon: '📑', folder: '08_chuyen_de' }
+      {
+        key: 'cap_tren', short: 'VB cấp trên', label: 'Văn bản triển khai của cấp trên',
+        icon: '🏛️', folder: '01_Van_ban_cap_tren',
+        driveFolderUrl: 'https://drive.google.com/drive/folders/1Xz-77WrNISkPhgOBprFb6gzDIOPI7GMy'
+      },
+      {
+        key: 'tuyen_truyen', short: 'Tuyên truyền', label: 'Văn bản tuyên truyền',
+        icon: '📣', folder: '02_Van_ban_tuyen_truyen',
+        driveFolderUrl: 'https://drive.google.com/drive/folders/1s97DNWOTx0m3bmdhL_EwTnlqGWU_720j'
+      },
+      {
+        key: 'chuong_trinh_hop', short: 'CT họp tháng', label: 'Chương trình họp Chi bộ hàng tháng',
+        icon: '🗓️', folder: '03_Chuong_trinh_hop_hang_thang',
+        driveFolderUrl: 'https://drive.google.com/drive/folders/1QScAVmrnNe9lxk2Bgs5TlfeLcoY00oB7'
+      },
+      {
+        key: 'ke_hoach', short: 'Kế hoạch CB', label: 'Kế hoạch của Chi bộ',
+        icon: '📋', folder: '04_Ke_hoach_Chi_bo',
+        driveFolderUrl: 'https://drive.google.com/drive/folders/1uKVeCGzTIJPEjUd87L8D-2IZ_D8NU42D'
+      },
+      {
+        key: 'bao_cao', short: 'Báo cáo', label: 'Báo cáo tháng, quý, năm',
+        icon: '📊', folder: '05_Bao_cao_thang_quy_nam',
+        driveFolderUrl: 'https://drive.google.com/drive/folders/1ktgKE8BZfPRCpbS64F6v5r6AOdkhXeTV'
+      },
+      {
+        key: 'kiem_tra_giam_sat', short: 'KT - Giám sát', label: 'Công tác kiểm tra, giám sát',
+        icon: '🔍', folder: '06_Kiem_tra_giam_sat',
+        driveFolderUrl: 'https://drive.google.com/drive/folders/1A3HhpZaiBcMM9QesrbylfI5HPxV13xb_'
+      },
+      {
+        key: 'cong_khai', short: 'Công khai', label: 'Công khai tài chính & hoạt động',
+        icon: '📢', folder: '07_Cong_khai',
+        driveFolderUrl: 'https://drive.google.com/drive/folders/11Xt4AyLHo5oDaKE4ZEwdfepDZ9ECti9z'
+      },
+      {
+        key: 'chuyen_de', short: 'Chuyên đề', label: 'Sinh hoạt chuyên đề',
+        icon: '📑', folder: '08_chuyen_de',
+        driveFolderUrl: ''
+      }
     ];
 
     const SAMPLE_DOCS = [
@@ -774,15 +830,16 @@
       settings: {
         gasUrl: '',
         adminPassLocal: 'chibo2026',
-        rootFolderUrl: '',
+        rootFolderUrl: DEFAULT_ROOT_FOLDER_URL,
         rootFolderName: 'CHI_BO_THCS_MAI_THI_HONG_HANH',
         sheetUrl: '',
+        categoryFolderUrls: {},
         hideSamples: false,
         viewMode: 'table'
       },
       isAdmin: false,
       activeAdminPass: '',
-      pendingFile: null, // { fileName, mimeType, fileSize, base64 }
+      pendingFile: null,
       activeTab: 'docs',
       selectedCategory: 'all',
       selectedMonth: '',
@@ -790,7 +847,7 @@
       lastCustomQrDataUrl: ''
     };
 
-    // ==================== INDEXED DB (LƯU TỆP TẠM OFFLINE KHI CHƯA NỐI DRIVE) ====================
+    // ==================== INDEXED DB ====================
     function openIdb() {
       return new Promise((resolve) => {
         if (!window.indexedDB) return resolve(null);
@@ -872,7 +929,26 @@
     }
 
     function getCategory(key) {
-      return CATEGORIES.find((c) => c.key === key) || { key: 'khac', short: 'Khác', label: 'Văn bản khác', icon: '📄', folder: '00_Van_ban_khac' };
+      return CATEGORIES.find((c) => c.key === key) || { key: 'khac', short: 'Khác', label: 'Văn bản khác', icon: '📄', folder: '00_Van_ban_khac', driveFolderUrl: '' };
+    }
+
+    function normalizeDriveFolderUrl(url) {
+      const raw = String(url || '').trim();
+      if (!raw) return '';
+      const m = raw.match(/\/folders\/([a-zA-Z0-9_-]{10,})/);
+      if (m) return 'https://drive.google.com/drive/folders/' + m[1];
+      return raw;
+    }
+
+    function getRootDriveFolderUrl() {
+      return normalizeDriveFolderUrl(state.settings.rootFolderUrl || DEFAULT_ROOT_FOLDER_URL);
+    }
+
+    function getCategoryFolderUrl(cat) {
+      if (!cat) return '';
+      const savedMap = state.settings.categoryFolderUrls || {};
+      const url = savedMap[cat.key] || cat.driveFolderUrl || '';
+      return normalizeDriveFolderUrl(url);
     }
 
     function extractDriveIdFromUrl(url) {
@@ -927,9 +1003,24 @@
           if (parsed.settings) state.settings = { ...state.settings, ...parsed.settings };
         }
       } catch (e) {}
+      if (!state.settings.rootFolderUrl) state.settings.rootFolderUrl = DEFAULT_ROOT_FOLDER_URL;
+      if (!state.settings.categoryFolderUrls || typeof state.settings.categoryFolderUrls !== 'object') {
+        state.settings.categoryFolderUrls = {};
+      }
       if (!state.docs || state.docs.length === 0) {
         state.docs = SAMPLE_DOCS.map((d) => ({ ...d }));
       }
+    }
+
+    function applyServerFolderUrls(folderUrls) {
+      if (!folderUrls || typeof folderUrls !== 'object') return;
+      if (!state.settings.categoryFolderUrls) state.settings.categoryFolderUrls = {};
+      Object.keys(folderUrls).forEach((k) => {
+        if (folderUrls[k]) {
+          state.settings.categoryFolderUrls[k] = normalizeDriveFolderUrl(folderUrls[k]);
+        }
+      });
+      populateFolderUrlInputs();
     }
 
     function updateDriveBadge() {
@@ -944,11 +1035,14 @@
         txt.textContent = 'Lưu tạm trên máy (Chưa nối Drive)';
       }
 
+      const rootUrl = getRootDriveFolderUrl();
       const rootLink = document.getElementById('openRootDriveLink');
+      const masterRootBtn = document.getElementById('masterRootDriveBtn');
       const sheetLink = document.getElementById('openSheetLink');
-      if (state.settings.rootFolderUrl) {
-        rootLink.href = state.settings.rootFolderUrl;
+      if (rootUrl) {
+        rootLink.href = rootUrl;
         rootLink.classList.remove('hidden');
+        if (masterRootBtn) masterRootBtn.href = rootUrl;
       } else {
         rootLink.classList.add('hidden');
       }
@@ -994,12 +1088,14 @@
         const res = await fetch(buildGasGetUrl(url, 'ping'), { method: 'GET', redirect: 'follow' });
         const data = await res.json();
         if (data && data.success) {
-          state.settings.rootFolderUrl = data.rootFolderUrl || '';
+          if (data.rootFolderUrl) state.settings.rootFolderUrl = normalizeDriveFolderUrl(data.rootFolderUrl);
           state.settings.rootFolderName = data.rootFolderName || 'CHI_BO_THCS_MAI_THI_HONG_HANH';
           state.settings.sheetUrl = data.sheetUrl || '';
+          if (data.folderUrls) applyServerFolderUrls(data.folderUrls);
           saveLocalState();
           updateDriveBadge();
-          status.innerHTML = '<span class="text-emerald-700 font-bold">✅ Kết nối thành công! Thư mục Drive: <b>' + escapeHtml(state.settings.rootFolderName) + '</b> (' + (data.totalDocs || 0) + ' văn bản trên Sheets).</span>';
+          renderAll();
+          status.innerHTML = '<span class="text-emerald-700 font-bold">✅ Kết nối thành công! Thư mục Drive: <b>' + escapeHtml(state.settings.rootFolderName) + '</b> (' + (data.totalDocs || 0) + ' văn bản trên Sheets).' + (data.folderUrls ? ' Đã đồng bộ đủ link gốc 8 thư mục QR!' : '') + '</span>';
         } else {
           status.innerHTML = '<span class="text-amber-700 font-bold">⚠️ Phản hồi chưa hợp lệ: ' + escapeHtml(JSON.stringify(data)) + '</span>';
         }
@@ -1018,8 +1114,9 @@
         const res = await fetch(buildGasGetUrl(url, 'list'), { method: 'GET', redirect: 'follow' });
         const data = await res.json();
         if (data && data.success && Array.isArray(data.docs)) {
-          if (data.rootFolderUrl) state.settings.rootFolderUrl = data.rootFolderUrl;
+          if (data.rootFolderUrl) state.settings.rootFolderUrl = normalizeDriveFolderUrl(data.rootFolderUrl);
           if (data.sheetUrl) state.settings.sheetUrl = data.sheetUrl;
+          if (data.folderUrls) applyServerFolderUrls(data.folderUrls);
           const realDocs = data.docs.map((d) => ({ ...d, laMau: false, syncedDrive: true }));
           state.docs = realDocs.length > 0 ? realDocs : SAMPLE_DOCS.map((d) => ({ ...d }));
           saveLocalState();
@@ -1030,6 +1127,47 @@
       } catch (err) {
         if (showAlert) alert('❌ Không đồng bộ được từ Drive: ' + err.message);
       }
+    }
+
+    function populateFolderUrlInputs() {
+      const wrap = document.getElementById('folderUrlInputsWrap');
+      if (!wrap) return;
+      wrap.innerHTML = CATEGORIES.map((c) => {
+        const currentUrl = getCategoryFolderUrl(c);
+        return '<div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 items-center">' +
+          '<label class="sm:col-span-4 text-[11px] font-bold text-stone-700 truncate" title="' + escapeHtml(c.folder) + '">' +
+            c.icon + ' ' + escapeHtml(c.short) + ' <span class="text-stone-400 font-normal">(' + escapeHtml(c.folder) + ')</span>' +
+          '</label>' +
+          '<input id="folderUrlInput_' + c.key + '" type="url" value="' + escapeHtml(currentUrl) + '" placeholder="https://drive.google.com/drive/folders/..." class="sm:col-span-8 px-2.5 py-1.5 rounded-lg border border-stone-300 text-[11px] font-mono focus:outline-none focus:border-[#9b0f1a]" />' +
+        '</div>';
+      }).join('');
+    }
+
+    function saveFolderUrls() {
+      if (!state.settings.categoryFolderUrls) state.settings.categoryFolderUrls = {};
+      CATEGORIES.forEach((c) => {
+        const el = document.getElementById('folderUrlInput_' + c.key);
+        if (!el) return;
+        const val = normalizeDriveFolderUrl(el.value);
+        el.value = val;
+        if (val) state.settings.categoryFolderUrls[c.key] = val;
+        else delete state.settings.categoryFolderUrls[c.key];
+      });
+      saveLocalState();
+      if (state.activeTab === 'qr') renderQrBoard();
+      if (state.activeTab === 'drive') renderDriveTab();
+      alert('✅ Đã lưu đường dẫn thư mục Google Drive cho các mã QR!');
+    }
+
+    function resetDefaultFolderUrls() {
+      if (!confirm('Khôi phục toàn bộ đường dẫn thư mục Drive về mặc định trong mã nguồn?')) return;
+      state.settings.categoryFolderUrls = {};
+      state.settings.rootFolderUrl = DEFAULT_ROOT_FOLDER_URL;
+      saveLocalState();
+      populateFolderUrlInputs();
+      updateDriveBadge();
+      if (state.activeTab === 'qr') renderQrBoard();
+      if (state.activeTab === 'drive') renderDriveTab();
     }
 
     // ==================== RENDER GIAO DIỆN ====================
@@ -1225,13 +1363,19 @@
       statsEl.innerHTML = CATEGORIES.map((c) => {
         const docsInCat = state.docs.filter((d) => d.chuyenMuc === c.key && !d.laMau);
         const onDrive = docsInCat.filter((d) => d.driveFileId || d.driveViewUrl).length;
-        return '<div class="p-3.5 rounded-2xl bg-amber-50/50 border border-amber-200/80">' +
-          '<div class="flex items-center justify-between">' +
-            '<span class="text-lg">' + c.icon + '</span>' +
-            '<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-white border border-amber-200 text-[#7a0b15]">' + onDrive + ' trên Drive</span>' +
+        const folderUrl = getCategoryFolderUrl(c);
+        return '<div class="p-3.5 rounded-2xl bg-amber-50/50 border border-amber-200/80 flex flex-col justify-between gap-2">' +
+          '<div>' +
+            '<div class="flex items-center justify-between">' +
+              '<span class="text-lg">' + c.icon + '</span>' +
+              '<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-white border border-amber-200 text-[#7a0b15]">' + onDrive + ' trên Drive</span>' +
+            '</div>' +
+            '<div class="text-xs font-bold text-stone-800 mt-1.5">' + escapeHtml(c.short) + '</div>' +
+            '<div class="text-[10px] font-mono text-stone-500 mt-0.5 truncate">' + c.folder + '</div>' +
           '</div>' +
-          '<div class="text-xs font-bold text-stone-800 mt-1.5">' + escapeHtml(c.short) + '</div>' +
-          '<div class="text-[10px] font-mono text-stone-500 mt-0.5 truncate">' + c.folder + '</div>' +
+          (folderUrl
+            ? '<a href="' + escapeHtml(folderUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold transition">📂 Mở thư mục ↗</a>'
+            : '<button onclick="switchTab(\'settings\')" class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-[11px] font-bold transition">Chưa có link Drive</button>') +
         '</div>';
       }).join('');
 
@@ -1269,7 +1413,7 @@
         '</tbody></table></div>';
     }
 
-    // ==================== MÃ QR ====================
+    // ==================== MÃ QR (TRỎ THẲNG THƯ MỤC GOOGLE DRIVE) ====================
     function makeQrDataUrl(text, cellSize) {
       if (typeof qrcode === 'undefined') return '';
       const qr = qrcode(0, 'M');
@@ -1288,15 +1432,27 @@
 
       const grid = document.getElementById('categoryQrGrid');
       grid.innerHTML = CATEGORIES.map((c) => {
-        const catUrl = base + '?cat=' + encodeURIComponent(c.key);
-        const src = makeQrDataUrl(catUrl, 5);
+        const folderUrl = getCategoryFolderUrl(c);
+        const targetUrl = folderUrl || (base + '?cat=' + encodeURIComponent(c.key));
+        const src = makeQrDataUrl(targetUrl, 5);
+        const statusBadge = folderUrl
+          ? '<span class="inline-block mt-1.5 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">☁️ Thư mục Google Drive</span>'
+          : '<span class="inline-block mt-1.5 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-300 text-amber-800 text-[10px] font-bold">🌐 Link web tạm (chưa nối Drive)</span>';
+
         return '<div class="qr-card bg-white rounded-2xl border border-amber-200/90 shadow-sm p-4 flex flex-col items-center text-center">' +
           '<div class="text-xs font-extrabold text-[#7a0b15] min-h-[34px] flex items-center gap-1">' + c.icon + ' ' + escapeHtml(c.short) + '</div>' +
           '<div class="mt-2 p-2 bg-white rounded-xl border border-[#9b0f1a]/40">' +
             '<img src="' + src + '" class="w-32 h-32 block" alt="QR ' + escapeHtml(c.short) + '" />' +
           '</div>' +
           '<div class="text-[11px] text-stone-500 mt-2 line-clamp-1">' + escapeHtml(c.label) + '</div>' +
-          '<button onclick="downloadSingleQr(\'cat_' + c.key + '\', \'QR_' + c.folder + '.png\')" class="no-print mt-2 px-3 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-[11px] font-bold">⬇️ Tải QR</button>' +
+          statusBadge +
+          '<div class="no-print mt-2.5 flex flex-wrap justify-center gap-1.5">' +
+            (folderUrl
+              ? '<a href="' + escapeHtml(folderUrl) + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold">📂 Mở Drive</a>'
+              : '<button onclick="switchTab(\'settings\')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-[11px] font-bold">➕ Gắn link</button>') +
+            '<button data-url="' + escapeHtml(targetUrl) + '" onclick="copyText(this.dataset.url)" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-[11px] font-bold" title="Sao chép đường dẫn">📋 Copy</button>' +
+            '<button onclick="downloadSingleQr(\'cat_' + c.key + '\', \'QR_' + c.folder + '.png\')" class="px-2.5 py-1 rounded-lg bg-[#9b0f1a] hover:bg-[#7a0b15] text-white text-[11px] font-bold">⬇️ Tải QR</button>' +
+          '</div>' +
         '</div>';
       }).join('');
 
@@ -1323,8 +1479,12 @@
     function downloadSingleQr(type, filename) {
       let url = '';
       if (type === 'portal') url = getPortalBaseUrl();
+      else if (type === 'root_drive') url = getRootDriveFolderUrl();
       else if (type === 'custom') url = document.getElementById('customQrUrl').value.trim();
-      else if (type.startsWith('cat_')) url = getPortalBaseUrl() + '?cat=' + encodeURIComponent(type.slice(4));
+      else if (type.startsWith('cat_')) {
+        const cat = getCategory(type.slice(4));
+        url = getCategoryFolderUrl(cat) || (getPortalBaseUrl() + '?cat=' + encodeURIComponent(cat.key));
+      }
       if (!url) return;
       const dataUrl = makeQrDataUrl(url, 10);
       const a = document.createElement('a');
@@ -1399,8 +1559,8 @@
       const svgDataUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgStr)));
       const flagImg = new Image();
       const qrImg = new Image();
-      const base = getPortalBaseUrl();
-      qrImg.src = makeQrDataUrl(base, 12);
+      const rootUrl = getRootDriveFolderUrl();
+      qrImg.src = makeQrDataUrl(rootUrl, 12);
 
       let loaded = 0;
       const finish = () => {
@@ -1419,7 +1579,7 @@
 
         ctx.fillStyle = '#7a0b15';
         ctx.font = 'bold 42px "Be Vietnam Pro", Arial, sans-serif';
-        ctx.fillText('QUÉT MÃ QR TRA CỨU & TẢI TÀI LIỆU', width / 2, 460);
+        ctx.fillText('QUÉT MÃ QR MỞ THƯ MỤC TÀI LIỆU', width / 2, 460);
 
         ctx.fillStyle = '#374151';
         ctx.font = '600 24px "Be Vietnam Pro", Arial, sans-serif';
@@ -1435,7 +1595,7 @@
 
         ctx.fillStyle = '#7a0b15';
         ctx.font = 'bold 26px "Be Vietnam Pro", Arial, sans-serif';
-        ctx.fillText('CÁC CHUYÊN MỤC TÀI LIỆU TRÊN HỆ THỐNG', width / 2, 1340);
+        ctx.fillText('CÁC THƯ MỤC TÀI LIỆU TRÊN GOOGLE DRIVE', width / 2, 1340);
 
         ctx.fillStyle = '#1f2937';
         ctx.font = '600 22px "Be Vietnam Pro", Arial, sans-serif';
@@ -1448,12 +1608,12 @@
 
         ctx.textAlign = 'center';
         ctx.fillStyle = '#6b7280';
-        ctx.font = '500 20px monospace';
-        ctx.fillText(base, width / 2, 1665);
+        ctx.font = '500 18px monospace';
+        ctx.fillText(rootUrl, width / 2, 1665);
 
         const a = document.createElement('a');
         a.href = canvas.toDataURL('image/png');
-        a.download = 'Poster_QR_Chi_Bo_THCS_Mai_Thi_Hong_Hanh.png';
+        a.download = 'Poster_QR_Google_Drive_Chi_Bo_THCS_MTHH.png';
         a.click();
       };
       flagImg.onload = finish;
@@ -1932,6 +2092,7 @@
           if (Array.isArray(data.docs)) state.docs = data.docs;
           if (data.settings) state.settings = { ...state.settings, ...data.settings };
           document.getElementById('gasUrlInput').value = state.settings.gasUrl || '';
+          populateFolderUrlInputs();
           saveLocalState();
           updateDriveBadge();
           renderAll();
@@ -2068,6 +2229,7 @@
       startLiveClock();
       loadLocalState();
       populateCategorySelects();
+      populateFolderUrlInputs();
       setupDragAndDrop();
 
       document.getElementById('gasUrlInput').value = state.settings.gasUrl || '';
@@ -2076,7 +2238,6 @@
       updateDriveBadge();
       updateAdminUI();
 
-      // Hỗ trợ mở thẳng chuyên mục khi quét mã QR (?cat=...)
       const params = new URLSearchParams(window.location.search);
       const catParam = params.get('cat');
       if (catParam && CATEGORIES.some((c) => c.key === catParam)) {
@@ -2086,7 +2247,6 @@
 
       renderAll();
 
-      // Tự động đồng bộ danh sách mới nhất từ Google Drive/Sheets nếu đã cấu hình URL
       if (state.settings.gasUrl && state.settings.gasUrl.includes('/exec')) {
         syncFromCloud(false);
       }
