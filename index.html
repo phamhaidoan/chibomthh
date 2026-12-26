@@ -108,7 +108,7 @@
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <div id="driveSyncBadge" onclick="switchTab('settings')" class="cursor-pointer px-3 py-1.5 rounded-xl bg-black/25 hover:bg-black/35 border border-amber-300/30 text-[11px] font-semibold flex items-center gap-1.5 transition" title="Bấm để cấu hình kết nối Google Drive">
             <span id="driveSyncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-            <span id="driveSyncText">Lưu tạm trên máy (Chưa nối Drive)</span>
+            <span id="driveSyncText">Đang kết nối Google Drive...</span>
           </div>
 
           <button id="btnAdminUploadTop" onclick="openDocModal()" class="hidden px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#65070f] text-xs font-extrabold shadow-md transition flex items-center gap-1.5">
@@ -166,7 +166,7 @@
             <span>🛡️ CHẾ ĐỘ QUẢN TRỊ CHI BỘ ĐANG BẬT</span>
           </div>
           <p class="text-[11px] text-slate-600 mt-0.5">
-            Bạn có thể đính kèm trực tiếp tệp PDF, Word, Excel, PowerPoint, ảnh để lưu thẳng vào thư mục chuyên mục trên <b>Google Drive</b> (nếu đã nối Apps Script) hoặc lưu tạm trên trình duyệt.
+            Mọi tệp PDF, Word, Excel, PowerPoint, ảnh đính kèm khi đã kết nối Drive sẽ lưu thẳng lên <b>Google Drive</b> và đồng bộ tự động tới điện thoại Đảng viên.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -206,7 +206,10 @@
               <span>Ẩn văn bản mẫu minh họa</span>
             </label>
           </div>
-          <button onclick="resetFilters()" class="text-[#9b0f1a] hover:underline font-semibold">Xóa bộ lọc</button>
+          <div class="flex items-center gap-3">
+            <button onclick="syncFromCloud(true)" class="text-emerald-700 hover:underline font-semibold">🔄 Tải mới từ Drive</button>
+            <button onclick="resetFilters()" class="text-[#9b0f1a] hover:underline font-semibold">Xóa bộ lọc</button>
+          </div>
         </div>
       </div>
 
@@ -269,7 +272,7 @@
         </div>
       </div>
 
-      <!-- CATEGORY QR GRID (DIRECT GOOGLE DRIVE FOLDER LINKS) -->
+      <!-- CATEGORY QR GRID -->
       <div>
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <h3 class="font-bold text-sm text-[#7a0b15] flex items-center gap-2">
@@ -337,7 +340,7 @@
                   ☁️ Kết nối Google Drive & Google Sheets (Apps Script)
                 </h2>
                 <p class="text-xs text-stone-600 mt-0.5">
-                  Dán URL Web App kết thúc bằng <code class="text-rose-700 font-bold">/exec</code> của dự án Chi bộ để bật lưu trữ tệp trực tiếp lên Google Drive và tự động đồng bộ chính xác 8 link thư mục QR.
+                  Đã gắn sẵn địa chỉ <code class="text-rose-700 font-bold">/exec</code> của Chi bộ vào mã nguồn để mọi điện thoại quét QR tự đồng bộ.
                 </p>
               </div>
               <button onclick="openCodeGsModal()" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-[#7a0b15] text-xs font-extrabold border border-amber-300">
@@ -346,7 +349,10 @@
             </div>
 
             <div class="space-y-2">
-              <label class="block text-xs font-bold text-stone-700">URL Google Apps Script Web App (/exec)</label>
+              <div class="flex items-center justify-between gap-2">
+                <label class="block text-xs font-bold text-stone-700">URL Google Apps Script Web App (/exec)</label>
+                <button type="button" onclick="resetDefaultGasUrl()" class="text-[11px] font-semibold text-blue-700 hover:underline">↺ Khôi phục link mặc định</button>
+              </div>
               <div class="flex flex-col sm:flex-row gap-2">
                 <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono focus:outline-none focus:border-[#9b0f1a]" />
                 <button onclick="saveGasUrl()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold transition shrink-0">
@@ -357,16 +363,15 @@
                 </button>
               </div>
               <div id="gasConnectStatus" class="text-[11px] text-stone-500">
-                Khi chưa kết nối <code>/exec</code>, tệp tải lên sẽ lưu tạm trên trình duyệt (<code>IndexedDB</code>) của máy này.
+                Hệ thống tự động đồng bộ danh sách văn bản & 8 thư mục QR từ Google Apps Script khi mở trang.
               </div>
             </div>
 
             <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5 text-xs text-stone-700 space-y-1.5">
-              <div class="font-extrabold text-[#7a0b15]">Hướng dẫn thiết lập nhanh (một lần duy nhất):</div>
+              <div class="font-extrabold text-[#7a0b15]">Lưu ý khi cần cập nhật mã nguồn sau này:</div>
               <ol class="list-decimal list-inside space-y-1">
-                <li>Dán mã <code>Mã.gs</code> mới vào dự án <a href="https://script.google.com" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-semibold">script.google.com</a>, nhấn <b>Ctrl + S</b>.</li>
-                <li>Bấm <b>Triển khai → Quản lý triển khai → Biểu tượng chỉnh sửa → Phiên bản mới → Triển khai</b> (chọn <b>Thực thi dưới dạng: Tôi</b> và <b>Người có quyền truy cập: Bất kỳ ai</b>).</li>
-                <li>Sao chép link <b>/exec</b> dán vào ô phía trên và bấm <b>💾 Lưu địa chỉ</b> (ứng dụng sẽ tự lấy đúng cả 8 link thư mục Drive).</li>
+                <li>Khi chỉnh sửa <code>Mã.gs</code> trên <a href="https://script.google.com" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-semibold">script.google.com</a>, vào <b>Triển khai → Quản lý triển khai → Biểu tượng chỉnh sửa → Phiên bản mới → Triển khai</b> (giữ nguyên link <b>/exec</b> cũ).</li>
+                <li>Đảm bảo thư mục gốc <code>CHI_BO_THCS_MAI_THI_HONG_HANH</code> bật quyền <b>Bất kỳ ai có đường liên kết (Người xem)</b> hoặc chạy hàm <code>capQuyenXemCongKhai</code> trong <code>Mã.gs</code>.</li>
               </ol>
             </div>
           </div>
@@ -377,7 +382,7 @@
               <div>
                 <h3 class="font-serif-vn text-sm font-black text-[#7a0b15]">📂 Đường dẫn Google Drive cho từng mã QR</h3>
                 <p class="text-[11px] text-stone-600 mt-0.5">
-                  Đã điền sẵn từ ảnh chụp bạn gửi (tự loại bỏ <code>/u/0/</code>). Bạn có thể dán bổ sung link mục <b>08 Chuyên đề</b> hoặc sửa lại nếu cần; khi nối <code>/exec</code>, hệ thống tự điền chính xác.
+                  Tự động đồng bộ từ Apps Script khi kết nối <code>/exec</code> (tự loại bỏ <code>/u/0/</code>). Bạn cũng có thể sửa thủ công tại đây nếu cần.
                 </p>
               </div>
             </div>
@@ -498,7 +503,7 @@
             </div>
             <button type="button" onclick="removePendingFile()" class="px-2 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] shrink-0">Bỏ tệp</button>
           </div>
-          <div id="existingFileHint" class="hidden mt-2 text-[11px] text-blue-800 font-semibold"></div>
+          <div id="existingFileHint" class="hidden mt-2 text-[11px] font-semibold"></div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -601,15 +606,16 @@
     <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden">
       <div class="bg-stone-900 text-white px-5 py-3.5 flex items-center justify-between">
         <div>
-          <h3 class="font-bold text-sm">Mã nguồn Google Apps Script (Code.gs)</h3>
+          <h3 class="font-bold text-sm">Thông tin kết nối Google Apps Script (Code.gs)</h3>
           <p class="text-[11px] text-stone-300">Lưu tệp vào Google Drive & tự động trả về link gốc của 8 thư mục QR</p>
         </div>
         <button onclick="closeModal('codeGsModal')" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 font-bold">✕</button>
       </div>
       <div class="p-4 bg-stone-950 text-amber-200 text-xs overflow-y-auto custom-scrollbar flex-1 leading-relaxed">
-        Sao chép đoạn mã <code>Mã.gs</code> mới nhất (có trả về <code>folderUrls</code> và hàm <code>capQuyenXemCongKhai()</code>) để dán vào dự án <b>script.google.com</b> của Chi bộ.
-        <div class="mt-3 p-3 rounded-xl bg-white/10 text-emerald-300 font-mono text-[11px]">
-          Thư mục gốc tự tạo: CHI_BO_THCS_MAI_THI_HONG_HANH (8 thư mục con: 01 → 08_chuyen_de)<br/>
+        Cổng thông tin đã được gắn cố định tới đường dẫn Web App <code>/exec</code> của Chi bộ.
+        <div class="mt-3 p-3 rounded-xl bg-white/10 text-emerald-300 font-mono text-[11px] break-all">
+          URL /exec mặc định: https://script.google.com/macros/s/AKfycbwbSd5C6jC4bGqFNBNPjOX1aEZl8tZ3VrBgmKPCEro5hmDXTH_jsLNH5NRfd5GELJ3g/exec<br/>
+          Thư mục gốc: CHI_BO_THCS_MAI_THI_HONG_HANH (8 thư mục con: 01 → 08_chuyen_de)<br/>
           Bảng tính danh mục: CSDL_Chi_Bo_THCS_Mai_Thi_Hong_Hanh<br/>
           Mật khẩu quản trị mặc định máy chủ: chibo2026
         </div>
@@ -669,11 +675,12 @@
       '</svg>';
     }
 
-    // ==================== HẰNG SỐ & 8 CHUYÊN MỤC (GẮN SẴN LINK THƯ MỤC GOOGLE DRIVE) ====================
+    // ==================== HẰNG SỐ & 8 CHUYÊN MỤC ====================
     const STORAGE_KEY = 'CHIBO_MTHH_PORTAL_V2';
     const IDB_NAME = 'CHIBO_MTHH_FILES_DB';
     const IDB_STORE = 'files';
     const DEFAULT_ROOT_FOLDER_URL = 'https://drive.google.com/drive/folders/1Qvo1lyPeytjiMZIHY25Bjz276ZIo5eqM';
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwbSd5C6jC4bGqFNBNPjOX1aEZl8tZ3VrBgmKPCEro5hmDXTH_jsLNH5NRfd5GELJ3g/exec';
 
     const CATEGORIES = [
       {
@@ -828,7 +835,7 @@
     let state = {
       docs: [],
       settings: {
-        gasUrl: '',
+        gasUrl: DEFAULT_GAS_URL,
         adminPassLocal: 'chibo2026',
         rootFolderUrl: DEFAULT_ROOT_FOLDER_URL,
         rootFolderName: 'CHI_BO_THCS_MAI_THI_HONG_HANH',
@@ -846,6 +853,8 @@
       searchQuery: '',
       lastCustomQrDataUrl: ''
     };
+
+    let activePreviewBlobUrl = '';
 
     // ==================== INDEXED DB ====================
     function openIdb() {
@@ -967,7 +976,7 @@
 
     function getPortalBaseUrl() {
       const href = window.location.href.split('#')[0].split('?')[0];
-      return href.startsWith('http') ? href : 'https://chibo-thcs-maithihonghanh.vercel.app/';
+      return href.startsWith('http') ? href : 'https://chibomthh-fsn5.vercel.app/';
     }
 
     function startLiveClock() {
@@ -1003,6 +1012,9 @@
           if (parsed.settings) state.settings = { ...state.settings, ...parsed.settings };
         }
       } catch (e) {}
+      if (!state.settings.gasUrl && DEFAULT_GAS_URL) {
+        state.settings.gasUrl = DEFAULT_GAS_URL;
+      }
       if (!state.settings.rootFolderUrl) state.settings.rootFolderUrl = DEFAULT_ROOT_FOLDER_URL;
       if (!state.settings.categoryFolderUrls || typeof state.settings.categoryFolderUrls !== 'object') {
         state.settings.categoryFolderUrls = {};
@@ -1010,6 +1022,20 @@
       if (!state.docs || state.docs.length === 0) {
         state.docs = SAMPLE_DOCS.map((d) => ({ ...d }));
       }
+    }
+
+    function mergeServerDocsWithLocalPending(serverDocs) {
+      const realDocs = Array.isArray(serverDocs)
+        ? serverDocs.map((d) => ({ ...d, laMau: false, syncedDrive: true }))
+        : [];
+      // Giữ lại các tài liệu người dùng lưu tạm trên máy tính chưa đẩy lên Google Drive
+      const localOnly = state.docs.filter(
+        (d) => !d.laMau && !d.syncedDrive && !d.driveFileId && !realDocs.some((r) => r.id === d.id)
+      );
+      if (realDocs.length > 0 || localOnly.length > 0) {
+        return [...realDocs, ...localOnly];
+      }
+      return SAMPLE_DOCS.map((d) => ({ ...d }));
     }
 
     function applyServerFolderUrls(folderUrls) {
@@ -1023,17 +1049,28 @@
       populateFolderUrlInputs();
     }
 
-    function updateDriveBadge() {
+    function setSyncBadgeState(mode, customText) {
       const dot = document.getElementById('driveSyncDot');
       const txt = document.getElementById('driveSyncText');
-      const hasUrl = state.settings.gasUrl && state.settings.gasUrl.includes('/exec');
-      if (hasUrl) {
+      if (!dot || !txt) return;
+      if (mode === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-300 animate-pulse';
+        txt.textContent = customText || 'Đang đồng bộ Drive...';
+      } else if (mode === 'ok') {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        txt.textContent = 'Đã kết nối Google Drive';
+        txt.textContent = customText || 'Đã kết nối Google Drive';
+      } else if (mode === 'error') {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-400';
+        txt.textContent = customText || 'Lỗi đồng bộ Drive';
       } else {
         dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-        txt.textContent = 'Lưu tạm trên máy (Chưa nối Drive)';
+        txt.textContent = customText || 'Lưu tạm trên máy (Chưa nối Drive)';
       }
+    }
+
+    function updateDriveBadge() {
+      const hasUrl = state.settings.gasUrl && state.settings.gasUrl.includes('/exec');
+      setSyncBadgeState(hasUrl ? 'ok' : 'local');
 
       const rootUrl = getRootDriveFolderUrl();
       const rootLink = document.getElementById('openRootDriveLink');
@@ -1052,6 +1089,15 @@
       } else {
         sheetLink.classList.add('hidden');
       }
+    }
+
+    async function resetDefaultGasUrl() {
+      state.settings.gasUrl = DEFAULT_GAS_URL;
+      document.getElementById('gasUrlInput').value = DEFAULT_GAS_URL;
+      saveLocalState();
+      updateDriveBadge();
+      await testGasConnection();
+      await syncFromCloud(false);
     }
 
     async function saveGasUrl() {
@@ -1084,6 +1130,7 @@
         return;
       }
       status.innerHTML = '<span class="text-blue-700 font-semibold">⏳ Đang kết nối Google Drive & Google Sheets...</span>';
+      setSyncBadgeState('syncing');
       try {
         const res = await fetch(buildGasGetUrl(url, 'ping'), { method: 'GET', redirect: 'follow' });
         const data = await res.json();
@@ -1097,9 +1144,11 @@
           renderAll();
           status.innerHTML = '<span class="text-emerald-700 font-bold">✅ Kết nối thành công! Thư mục Drive: <b>' + escapeHtml(state.settings.rootFolderName) + '</b> (' + (data.totalDocs || 0) + ' văn bản trên Sheets).' + (data.folderUrls ? ' Đã đồng bộ đủ link gốc 8 thư mục QR!' : '') + '</span>';
         } else {
+          setSyncBadgeState('error');
           status.innerHTML = '<span class="text-amber-700 font-bold">⚠️ Phản hồi chưa hợp lệ: ' + escapeHtml(JSON.stringify(data)) + '</span>';
         }
       } catch (err) {
+        setSyncBadgeState('error');
         status.innerHTML = '<span class="text-rose-700 font-bold">❌ Không kết nối được (' + escapeHtml(err.message) + '). Kiểm tra lại quyền "Bất kỳ ai (Anyone)" khi triển khai Apps Script.</span>';
       }
     }
@@ -1110,6 +1159,7 @@
         if (showAlert) alert('Vui lòng kết nối URL Google Apps Script (/exec) ở tab "Kết nối Drive & Cài đặt" trước.');
         return;
       }
+      setSyncBadgeState('syncing');
       try {
         const res = await fetch(buildGasGetUrl(url, 'list'), { method: 'GET', redirect: 'follow' });
         const data = await res.json();
@@ -1117,14 +1167,22 @@
           if (data.rootFolderUrl) state.settings.rootFolderUrl = normalizeDriveFolderUrl(data.rootFolderUrl);
           if (data.sheetUrl) state.settings.sheetUrl = data.sheetUrl;
           if (data.folderUrls) applyServerFolderUrls(data.folderUrls);
-          const realDocs = data.docs.map((d) => ({ ...d, laMau: false, syncedDrive: true }));
-          state.docs = realDocs.length > 0 ? realDocs : SAMPLE_DOCS.map((d) => ({ ...d }));
+          const serverCount = data.docs.length;
+          state.docs = mergeServerDocsWithLocalPending(data.docs);
           saveLocalState();
           updateDriveBadge();
           renderAll();
-          if (showAlert) alert('✅ Đã đồng bộ ' + realDocs.length + ' văn bản từ Google Drive & Google Sheets!');
+          if (showAlert) {
+            const localCount = state.docs.filter((d) => !d.laMau && !d.syncedDrive && !d.driveFileId).length;
+            alert('✅ Đã đồng bộ ' + serverCount + ' văn bản từ Google Drive & Google Sheets!' +
+              (localCount > 0 ? '\n(Đang giữ nguyên ' + localCount + ' tệp lưu tạm trên máy tính này chưa đẩy lên Drive.)' : ''));
+          }
+        } else {
+          setSyncBadgeState('error');
+          if (showAlert) alert('⚠️ Phản hồi đồng bộ không hợp lệ từ Google Apps Script.');
         }
       } catch (err) {
+        setSyncBadgeState('error');
         if (showAlert) alert('❌ Không đồng bộ được từ Drive: ' + err.message);
       }
     }
@@ -1288,7 +1346,8 @@
                 (d.fileName ? '<div class="text-[11px] text-stone-500 truncate max-w-[160px] mt-0.5" title="' + escapeHtml(d.fileName) + '">' + escapeHtml(d.fileName) + '</div>' : '')
               : (hasLocal
                 ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-semibold text-[11px]">💻 Lưu tạm máy</span>' +
-                  '<div class="text-[11px] text-stone-500 truncate max-w-[160px] mt-0.5">' + escapeHtml(d.fileName || '') + '</div>'
+                  '<div class="text-[11px] text-stone-500 truncate max-w-[160px] mt-0.5">' + escapeHtml(d.fileName || '') + '</div>' +
+                  (state.settings.gasUrl ? '<div class="text-[10px] text-rose-700 font-semibold mt-0.5">Chưa lên Drive</div>' : '')
                 : '<span class="text-[11px] text-stone-400 italic">' + (d.laMau ? 'Bản mẫu xem nhanh' : 'Chưa đính kèm tệp') + '</span>');
 
             const adminBtns = state.isAdmin
@@ -1341,7 +1400,11 @@
                 (d.laMau ? '<span class="inline-block mt-1 px-1.5 py-0.5 rounded bg-stone-200 text-stone-700 text-[10px] font-bold">Mẫu minh họa</span>' : '') +
                 (d.tomTat ? '<p class="text-xs text-stone-600 mt-2 line-clamp-3">' + escapeHtml(d.tomTat) + '</p>' : '') +
                 '<div class="mt-2.5 text-[11px] text-stone-500">' +
-                  (hasDrive ? '☁️ Lưu trên Google Drive' + (d.fileName ? ': <b>' + escapeHtml(d.fileName) + '</b>' : '') : (d.hasLocalBlob ? '💻 Lưu tạm trên máy: ' + escapeHtml(d.fileName || '') : 'Số hiệu: ' + escapeHtml(d.soHieu || '—'))) +
+                  (hasDrive
+                    ? '☁️ Lưu trên Google Drive' + (d.fileName ? ': <b>' + escapeHtml(d.fileName) + '</b>' : '')
+                    : (d.hasLocalBlob
+                      ? '💻 Lưu tạm trên máy (Chưa lên Drive): ' + escapeHtml(d.fileName || '')
+                      : 'Số hiệu: ' + escapeHtml(d.soHieu || '—'))) +
                 '</div>' +
               '</div>' +
               '<div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between gap-2">' +
@@ -1713,7 +1776,8 @@
       }
       removePendingFile();
       document.getElementById('uploadProgressMsg').classList.add('hidden');
-      document.getElementById('existingFileHint').classList.add('hidden');
+      const hint = document.getElementById('existingFileHint');
+      hint.classList.add('hidden');
 
       if (docId) {
         const d = state.docs.find((x) => x.id === docId);
@@ -1722,7 +1786,7 @@
         document.getElementById('docIdField').value = d.id;
         document.getElementById('docOldDriveIdField').value = d.driveFileId || '';
         document.getElementById('docTitleField').value = d.tieuDe || '';
-        document.getElementById('docCategoryField').value = d.chuyenMuc || 'chuong_trinh_hop';
+        document.getElementById('docCategoryField').value = CATEGORIES.some((c) => c.key === d.chuyenMuc) ? d.chuyenMuc : 'chuong_trinh_hop';
         document.getElementById('docCodeField').value = d.soHieu || '';
         document.getElementById('docDateField').value = String(d.ngayBanHanh || '').slice(0, 10);
         document.getElementById('docMonthField').value = d.thangNam || '';
@@ -1732,8 +1796,13 @@
         document.getElementById('docSummaryField').value = d.tomTat || '';
         document.getElementById('docPinField').checked = !!d.ghim;
         if (d.fileName) {
-          const hint = document.getElementById('existingFileHint');
-          hint.textContent = 'Tệp hiện tại: ' + d.fileName + ' (chọn tệp mới ở trên nếu muốn thay thế)';
+          if (d.hasLocalBlob && !d.driveFileId && state.settings.gasUrl) {
+            hint.className = 'mt-2 text-[11px] font-semibold text-amber-800 bg-amber-100 border border-amber-300 rounded-lg px-2.5 py-1.5';
+            hint.textContent = '⚠️ Tệp "' + d.fileName + '" hiện đang lưu tạm trên máy tính. Hãy bấm chọn lại tệp gốc ở trên trước khi bấm Lưu để đẩy hẳn lên Google Drive.';
+          } else {
+            hint.className = 'mt-2 text-[11px] font-semibold text-blue-800';
+            hint.textContent = 'Tệp hiện tại: ' + d.fileName + ' (chọn tệp mới ở trên nếu muốn thay thế)';
+          }
           hint.classList.remove('hidden');
         }
       } else {
@@ -1862,12 +1931,17 @@
           if (!data || !data.success) {
             throw new Error((data && data.message) || 'Không nhận được xác nhận thành công từ Google Apps Script.');
           }
+          if (state.pendingFile || doc.driveFileId) {
+            await deleteLocalFileBlob(docId);
+          }
           if (Array.isArray(data.docs)) {
-            state.docs = data.docs.map((x) => ({ ...x, laMau: false }));
+            state.docs = mergeServerDocsWithLocalPending(data.docs);
           } else if (data.doc) {
-            const idx = state.docs.findIndex((x) => x.id === data.doc.id);
-            if (idx >= 0) state.docs[idx] = data.doc;
-            else state.docs.unshift(data.doc);
+            const saved = { ...data.doc, laMau: false, syncedDrive: true };
+            delete saved.hasLocalBlob;
+            const idx = state.docs.findIndex((x) => x.id === saved.id);
+            if (idx >= 0) state.docs[idx] = saved;
+            else state.docs.unshift(saved);
           }
           saveLocalState();
           renderAll();
@@ -1903,7 +1977,8 @@
       if (!confirm('Xóa văn bản "' + d.tieuDe + '"?' + (d.driveFileId ? '\n(Tệp tương ứng trên Google Drive cũng sẽ được chuyển vào thùng rác.)' : ''))) return;
 
       const gasUrl = state.settings.gasUrl;
-      if (gasUrl && gasUrl.includes('/exec') && !d.laMau) {
+      const isOnServer = !d.laMau && (d.syncedDrive || !!d.driveFileId);
+      if (gasUrl && gasUrl.includes('/exec') && isOnServer) {
         try {
           const res = await fetch(gasUrl, {
             method: 'POST',
@@ -1919,7 +1994,7 @@
           const data = await res.json();
           if (data && data.success && Array.isArray(data.docs)) {
             await deleteLocalFileBlob(docId);
-            state.docs = data.docs.map((x) => ({ ...x, laMau: false }));
+            state.docs = mergeServerDocsWithLocalPending(data.docs);
           } else {
             throw new Error((data && data.message) || 'Lỗi xóa trên máy chủ');
           }
@@ -1936,9 +2011,20 @@
     }
 
     // ==================== XEM TRƯỚC & TẢI VỀ ====================
+    function clearPreviewResources() {
+      const body = document.getElementById('previewBody');
+      if (body) body.innerHTML = '';
+      if (activePreviewBlobUrl) {
+        URL.revokeObjectURL(activePreviewBlobUrl);
+        activePreviewBlobUrl = '';
+      }
+    }
+
     async function openPreviewModal(docId) {
       const d = state.docs.find((x) => x.id === docId);
       if (!d) return;
+      clearPreviewResources();
+
       const cat = getCategory(d.chuyenMuc);
       document.getElementById('previewTitle').textContent = d.tieuDe;
       document.getElementById('previewSubtitle').textContent = cat.label + ' • ' + (d.soHieu || 'Chưa có số hiệu') + ' • ' + formatDateVn(d.ngayBanHanh);
@@ -1953,22 +2039,43 @@
         const previewUrl = d.drivePreviewUrl || ('https://drive.google.com/file/d/' + fid + '/preview');
         openTab.href = d.driveViewUrl || ('https://drive.google.com/file/d/' + fid + '/view');
         openTab.classList.remove('hidden');
-        body.innerHTML = '<iframe src="' + escapeHtml(previewUrl) + '" class="w-full h-full rounded-xl bg-white border border-stone-300" allow="autoplay"></iframe>';
+        body.innerHTML =
+          '<div class="w-full h-full flex flex-col gap-2">' +
+            '<iframe src="' + escapeHtml(previewUrl) + '" class="flex-1 w-full rounded-xl bg-white border border-stone-300" allow="autoplay"></iframe>' +
+            '<div class="text-center text-[11px] text-stone-600">Nếu khung xem trước trắng trang (hay gặp khi mở bằng Zalo trên điện thoại), bấm <b>↗ Mở tab mới</b> hoặc <b>⬇️ Tải về</b> ở góc trên.</div>' +
+          '</div>';
       } else if (d.hasLocalBlob) {
         openTab.classList.add('hidden');
         const blobRec = await getLocalFileBlob(docId);
         if (blobRec && blobRec.base64) {
-          const dataUrl = 'data:' + (blobRec.mimeType || 'application/octet-stream') + ';base64,' + blobRec.base64;
-          if ((blobRec.mimeType || '').startsWith('image/')) {
+          const isImage = (blobRec.mimeType || '').startsWith('image/') || /\.(png|jpe?g|gif|webp)$/i.test(blobRec.fileName || '');
+          const isPdf = (blobRec.mimeType || '').includes('pdf') || /\.pdf$/i.test(blobRec.fileName || '');
+          if (isImage) {
+            const dataUrl = 'data:' + (blobRec.mimeType || 'image/png') + ';base64,' + blobRec.base64;
             body.innerHTML = '<img src="' + dataUrl + '" class="max-w-full max-h-full rounded-xl shadow" />';
-          } else if ((blobRec.mimeType || '').includes('pdf')) {
-            body.innerHTML = '<iframe src="' + dataUrl + '" class="w-full h-full rounded-xl bg-white"></iframe>';
+          } else if (isPdf) {
+            const byteChars = atob(blobRec.base64);
+            const arr = new Uint8Array(byteChars.length);
+            for (let i = 0; i < byteChars.length; i++) arr[i] = byteChars.charCodeAt(i);
+            activePreviewBlobUrl = URL.createObjectURL(new Blob([arr], { type: 'application/pdf' }));
+            openTab.href = activePreviewBlobUrl;
+            openTab.classList.remove('hidden');
+            body.innerHTML =
+              '<div class="w-full h-full flex flex-col gap-2">' +
+                '<iframe src="' + activePreviewBlobUrl + '" class="flex-1 w-full rounded-xl bg-white border border-stone-300"></iframe>' +
+                '<div class="text-center text-[11px] text-stone-600">Nếu PDF không hiện trong khung, bấm <b>↗ Mở tab mới</b> hoặc <b>⬇️ Tải về</b>.</div>' +
+              '</div>';
           } else {
-            body.innerHTML = '<div class="bg-white p-8 rounded-2xl border border-stone-200 text-center max-w-md">' +
-              '<div class="text-4xl mb-2">📄</div>' +
+            body.innerHTML = '<div class="bg-white p-8 rounded-2xl border border-stone-200 text-center max-w-md space-y-2">' +
+              '<div class="text-4xl">📄</div>' +
               '<div class="font-bold text-stone-800">' + escapeHtml(blobRec.fileName) + '</div>' +
-              '<div class="text-xs text-stone-500 mt-1">' + formatBytes(blobRec.fileSize) + ' • Bấm <b>Tải về</b> để mở bằng Word/Excel/PowerPoint.</div></div>';
+              '<div class="text-xs text-stone-500">' + formatBytes(blobRec.fileSize) + ' • Tệp Word/Excel/PowerPoint đang <b>lưu tạm trên máy tính</b> nên không xem trực tiếp được. Hãy bấm <b>Sửa (✏️)</b> tải lại tệp lên Google Drive để đọc trực tiếp trên cả máy tính và điện thoại.</div>' +
+            '</div>';
           }
+        } else {
+          body.innerHTML = '<div class="bg-white p-8 rounded-2xl border border-stone-200 text-center max-w-md text-xs text-stone-600">' +
+            'Không tìm thấy dữ liệu tệp cục bộ trên trình duyệt này. Vui lòng đăng nhập Quản trị và tải lại tệp lên Google Drive.' +
+          '</div>';
         }
       } else {
         openTab.classList.add('hidden');
@@ -1993,7 +2100,7 @@
       saveLocalState();
       renderDocs();
 
-      if (state.settings.gasUrl && state.settings.gasUrl.includes('/exec') && !d.laMau) {
+      if (state.settings.gasUrl && state.settings.gasUrl.includes('/exec') && !d.laMau && (d.syncedDrive || d.driveFileId)) {
         fetch(state.settings.gasUrl, {
           method: 'POST',
           redirect: 'follow',
@@ -2181,6 +2288,7 @@
     }
 
     function closeModal(id) {
+      if (id === 'previewModal') clearPreviewResources();
       document.getElementById(id).classList.add('hidden');
     }
 
